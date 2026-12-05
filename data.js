@@ -17,7 +17,8 @@
  *   seasons     Array of seasons, oldest first. Keep a running season while adding the next one;
  *               weeks that have ended are hidden by the page automatically. Exception:
  *               once every season has ended, the last season's shownWeeks stay visible, marked
- *               "종료 · 참고용", until a new season is added to seasons.
+ *               "종료 · 참고용", until a new season is added to seasons. Interim seasons
+ *               (interim: true) do not count for this rule in either direction.
  *   specials    Array of Special Events (team races announced only as a date window).
  *   text        Free text blocks (plain text, no HTML).
  *   sources     Array of { label, url } shown under "출처". url must start with https://.
@@ -31,11 +32,20 @@
  *   shownWeeks  Week numbers (1..weekCount) that get a section on the page. Slots are generated
  *               only for these weeks.
  *   weekFlags   Optional { weekNumber: 'Korean warning sentence' } shown as a yellow line in that week.
+ *   interim     Optional boolean. true = not a real season but the "weekly races between seasons"
+ *               bundle copied from the official Discord weekly posts. Same fields as a season; its
+ *               series usually have oneOff only (rule is allowed). Its week sections are headed
+ *               '<name> · <period>' instead of 'n주차' and are hidden once they end. The page ignores
+ *               interim seasons for the "종료 · 참고용" rule, the timetable, the "시즌 N 솔로 일정이
+ *               끝났습니다" line and special placement, and it may overlap or follow a regular season.
  *   series      Array of series (ids unique within the season).
  *
  * Series
  *   id          One of americas, proto, gt3, gmr, weekly, team (these drive the filter buttons;
- *               a new id still renders but has no filter button).
+ *               a new id still renders but has no filter button unless filter is set).
+ *   filter      Optional: one of the ids above. The series is switched by that filter button instead
+ *               of its own id, e.g. id 'launch' with filter 'weekly' follows the "주간 레이스" button.
+ *               The id stays the unique key (slots, recommend.series).
  *   kind        'solo' or 'team'.
  *   name        Full name (Latin font), short: name used in the timetable.
  *   len         Race length in minutes. lead: minutes from session start to race start
@@ -113,8 +123,8 @@
  *   afterSpecials Line at the end of the trailing specials section ('' for none).
  */
 window.LMU_DATA = {
-  checkedAt: '2026-12-05T19:08:43+09:00',
-  changeNote: '',
+  checkedAt: '2026-12-05T19:17:08+09:00',
+  changeNote: '확인 필요 문구를 공식 Discord 공지 기준으로 정리했습니다(12/8 주 공지에 가려진 항목 없음, WEC Weekly 12/7 회차 반영 사실).',
   recommend: { series: 'americas', kstWeekday: 'SUN', kstTime: '20:00', label: '기본 추천' },
 
   seasons: [
@@ -180,16 +190,65 @@ window.LMU_DATA = {
           tracks: { 6: '6시간 폴 리카르', 8: '6시간 데이토나' }
         }
       ]
+    },
+    {
+      id: 'off13',
+      name: '시즌 사이 주간 레이스',
+      interim: true,
+      week1Start: '2026-12-01T06:00:00Z',
+      weekCount: 2,
+      shownWeeks: [1, 2],
+      series: [
+        {
+          id: 'weekly', kind: 'solo', name: 'WEC Weekly', short: 'WEC Weekly', len: 90, lead: 15,
+          classes: ['hy', 'gt3'], req: 'SR S3 · 38대 스플릿 · 오픈 셋업',
+          oneOff: ['2026-12-07T01:00:00Z', '2026-12-07T03:00:00Z', '2026-12-07T05:00:00Z',
+                   '2026-12-07T07:00:00Z', '2026-12-07T09:00:00Z', '2026-12-07T11:00:00Z',
+                   '2026-12-07T13:00:00Z', '2026-12-07T15:00:00Z', '2026-12-07T17:00:00Z',
+                   '2026-12-07T19:00:00Z', '2026-12-07T21:00:00Z', '2026-12-07T23:00:00Z'],
+          tracks: { 1: '라구나 세카' },
+          note: '공식 Discord 공지(2026-11-28) 기준 수·목·월 01시 UTC부터 2시간 간격입니다. 게임 안 일정이 우선입니다.'
+        },
+        {
+          id: 'launch', filter: 'weekly', kind: 'solo', name: 'US Track Pack 3 Launch Party', short: 'Launch Party',
+          len: 100, lead: 15,
+          classes: ['hy', 'wp2', 'gt3'], req: 'SR S2 · 62대 스플릿 · 오픈 셋업',
+          oneOff: ['2026-12-08T07:00:00Z', '2026-12-08T10:00:00Z', '2026-12-08T13:00:00Z',
+                   '2026-12-08T16:00:00Z', '2026-12-08T19:00:00Z', '2026-12-08T22:00:00Z',
+                   '2026-12-11T01:00:00Z', '2026-12-11T04:00:00Z', '2026-12-11T07:00:00Z',
+                   '2026-12-11T10:00:00Z', '2026-12-11T13:00:00Z', '2026-12-11T16:00:00Z',
+                   '2026-12-11T19:00:00Z', '2026-12-11T22:00:00Z'],
+          tracks: { 2: '인디애나폴리스' },
+          note: '공식 Discord 공지(2026-12-04) 기준 화·금 01시 UTC부터 3시간 간격입니다. 화요일 01·04시 UTC는 주차 전환 전이라 넣지 않았습니다. lead 15분은 추정입니다. 게임 안 일정이 우선입니다.'
+        },
+        {
+          id: 'wg24h', filter: 'weekly', kind: 'solo', name: '2.4h Watkins Glen', short: '2.4h 왓킨스 글렌',
+          len: 144, lead: 15,
+          classes: ['hy', 'wp2', 'gt3'], req: 'SR S2 · 54대 스플릿 · 오픈 셋업',
+          oneOff: ['2026-12-10T01:00:00Z', '2026-12-10T04:00:00Z', '2026-12-10T07:00:00Z',
+                   '2026-12-10T10:00:00Z', '2026-12-10T13:00:00Z', '2026-12-10T16:00:00Z',
+                   '2026-12-10T19:00:00Z', '2026-12-10T22:00:00Z',
+                   '2026-12-13T01:00:00Z', '2026-12-13T04:00:00Z', '2026-12-13T07:00:00Z',
+                   '2026-12-13T10:00:00Z', '2026-12-13T13:00:00Z', '2026-12-13T16:00:00Z',
+                   '2026-12-13T19:00:00Z', '2026-12-13T22:00:00Z'],
+          tracks: { 2: '왓킨스 글렌' },
+          note: '공식 Discord 공지(2026-12-04) 기준 목·일 01시 UTC부터 3시간 간격입니다. lead 15분은 추정입니다. 게임 안 일정이 우선입니다.'
+        }
+      ]
     }
   ],
 
   specials: [
     { title: '6시간 실버스톤', start: '2026-12-04', end: '2026-12-06', classes: ['hy', 'gt3'],
-      note: '공식 캘린더(2026-10-15) 기준 금~일 진행', badge: '공식 시각 미공개',
-      times: { source: 'lmu.tools', checked: '2026-12-05T19:08:43+09:00',
+      note: '공식 Discord 공지(2026-11-28) 기준 금·토·일 02·07·12·17·22시 UTC · Player SR B2, 라인업 제한 없음, Rookie·Dangerous 배지 불가 · 38대 스플릿',
+      badge: '',
+      times: { source: 'LMU 공식 Discord', official: true, checked: '2026-12-05T19:10:00+09:00',
                starts: ['2026-12-04T02:00:00Z', '2026-12-04T07:00:00Z', '2026-12-04T12:00:00Z',
-                        '2026-12-04T17:00:00Z', '2026-12-04T22:00:00Z', '2026-12-05T12:00:00Z',
-                        '2026-12-05T17:00:00Z', '2026-12-05T22:00:00Z'], len: 360, lead: 22 } },
+                        '2026-12-04T17:00:00Z', '2026-12-04T22:00:00Z', '2026-12-05T02:00:00Z',
+                        '2026-12-05T07:00:00Z', '2026-12-05T12:00:00Z', '2026-12-05T17:00:00Z',
+                        '2026-12-05T22:00:00Z', '2026-12-06T02:00:00Z', '2026-12-06T07:00:00Z',
+                        '2026-12-06T12:00:00Z', '2026-12-06T17:00:00Z', '2026-12-06T22:00:00Z'],
+               len: 360, lead: 22 } },
     { title: '6시간 (서킷 미정)', start: '2026-12-18', end: '2026-12-20', classes: ['hy', 'wp2', 'gt3'],
       note: '공식 캘린더(2026-10-15) 기준 금~일 진행', badge: '슬롯 미공개' }
   ],
@@ -207,12 +266,14 @@ window.LMU_DATA = {
       '2026년 규칙은 게임 안 RaceControl 대시보드에서 확인해야 합니다.'
     ],
     checks: [
-      '스페셜(6시간 실버스톤, 12/18~20 이벤트)은 아직 공식 시각 공지 전이라, 서드파티 lmu.tools에 시각이 보이면 스페셜 카드에 비공식 배지와 함께 따로 표시합니다. 게임 안 일정이 우선입니다.',
-      'WEC Weekly 8주차 르망(뮬산) 90분은 서드파티 lmu.tools의 11/27 표시(월 11/30 01·03·05시 UTC)와 11/30 표시(월 11/30 11·13·15시 UTC, 하이퍼카·LMP2·LMGT3)를 그대로 옮긴 회차입니다(그 전 11/26 회차는 7일이 지나 지웠습니다). 12/1에는 시각 없이 "120분마다"로만 표시해 새 회차는 넣지 않았습니다. 12/2~12/5에는 라구나 세카 90분(하이퍼카·LMGT3)을 표시했고(12/2에는 수 11·13·15시, 12/3에는 목 11·13·15시, 12/4~12/5에는 월 12/7 01·03·05시 UTC), 시즌 13이 12/1에 끝났고 시즌 14 공지가 없어 넣을 주차가 없으므로 넣지 않았습니다. 공식 사이트에는 시각이 없으니 게임 안 일정에서 확인해 주세요.',
+      '6시간 실버스톤 시각은 LMU 공식 Discord #online-status-schedule 공지(2026-11-28)를 옮겼습니다. 12/18~20 이벤트는 아직 공식 시각 공지 전이라, 서드파티 lmu.tools에 시각이 보이면 스페셜 카드에 비공식 배지와 함께 따로 표시합니다. 게임 안 일정이 우선입니다.',
+      'RaceControl 점검 공지(공식 Discord, 2026-12-04): RaceControl.gg 웹사이트와 게임 안 호스팅 서버는 12/7 월 21:00부터 12/9 수 02:00(한국 시각)까지 쓸 수 없습니다.',
+      'WEC Weekly 8주차 르망(뮬산) 90분은 서드파티 lmu.tools의 11/27 표시(월 11/30 01·03·05시 UTC)와 11/30 표시(월 11/30 11·13·15시 UTC, 하이퍼카·LMP2·LMGT3)를 그대로 옮긴 회차입니다(그 전 11/26 회차는 7일이 지나 지웠습니다). 12/1에는 시각 없이 "120분마다"로만 표시해 새 회차는 넣지 않았습니다. 12/2~12/5에는 라구나 세카 90분(하이퍼카·LMGT3)을 표시했습니다(12/2에는 수 11·13·15시, 12/3에는 목 11·13·15시, 12/4~12/5에는 월 12/7 01·03·05시 UTC). 시즌 13이 12/1에 끝나 정규 시즌에는 넣지 않았고, 12/7 라구나 세카 회차는 공식 Discord 공지 기준으로 시즌 사이 주간 레이스에 넣었습니다. 게임 안 일정이 우선입니다.',
       '서드파티 lmu.tools는 11/30과 12/1에 Special Event 칸에 "4 Hours of Le Castellet" 폴 리카르(ELMS) 240분(하이퍼카·LMP2·LMGT3)을 시각 없이 "300분마다"로 표시했고(11/29에는 일 12·17·22시 UTC), 12/2에는 표시하지 않았습니다. 공식 스페셜 이벤트 캘린더(2026-10-15)와 뉴스에는 없어서 일정에 넣지 않았습니다.',
       '주차 전환 시각은 시즌 13 시작 시각(06:00 UTC)으로 계산했습니다. 공식 온라인 챔피언십 안내는 화요일 12:00 UTC이므로 화요일 17:00·20:00 KST 슬롯의 서킷을 게임에서 확인해 주세요. 서드파티 lmu.tools는 11/24 09:00 UTC(화 18:00 KST)까지 7주차 서킷을 표시했고, 11/25 09:00 UTC부터 12/5 09:00 UTC까지 Americas 로드 애틀랜타, Prototype 실버스톤, LMGT3 데이토나, GMR 르망으로 8주차 서킷을 표시했습니다.',
       '서드파티 lmu.tools는 12/5에 12/18~20 이벤트(하이퍼카·WEC LMP2·LMGT3, 시각 없음)를 표시했지만 팀 챔피언십 슬롯은 표시하지 않았습니다. 12/5에도 GMR 8주차 르망을 45분, 시각 없이 "180분마다"로 표시했지만 공식 공지는 7~8주차 1시간 25분, 수·토 03·08·11·14·18·20시 UTC입니다. Americas, Prototype, LMGT3는 시각 없이 "120분마다"로 표시했습니다(공식은 Americas 목·일, Prototype 수·월, LMGT3 화·금·일의 08·11·14·16·18·20·22시 UTC와 다음 날 00·03시). 공식 공지를 따랐고, 게임 안 일정이 우선입니다.',
-      '종료 시각은 추정치입니다. 세션 시작에 Americas·Prototype·LMGT3는 17분, GMR·WEC Weekly는 15분, 팀 챔피언십은 22분을 더하고 레이스 길이를 합했습니다.'
+      '종료 시각은 추정치입니다. 세션 시작에 Americas·Prototype·LMGT3는 17분, GMR·WEC Weekly는 15분, 팀 챔피언십은 22분을 더하고 레이스 길이를 합했습니다.',
+      '시즌 사이 주간 레이스는 LMU 공식 Discord #online-status-schedule 주간 공지를 옮긴 것입니다. 12/8 주 공지(2026-12-04)의 주간 레이스는 US Track Pack 3 Launch Party와 2.4h 왓킨스 글렌 두 가지입니다.'
     ],
     afterSpecials: '2026-12-05 기준으로 시즌 14 공지는 찾지 못했습니다.'
   },

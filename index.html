@@ -464,7 +464,7 @@ a { color: var(--link); }
           <button type="button" class="fbtn" id="s-proto" data-series="proto" aria-pressed="true">Prototype</button>
           <button type="button" class="fbtn" id="s-gt3" data-series="gt3" aria-pressed="true" title="LMGT3가 달리는 레이스를 모두 표시합니다">LMGT3</button>
           <button type="button" class="fbtn" id="s-gmr" data-series="gmr" aria-pressed="true">GMR</button>
-          <button type="button" class="fbtn" id="s-weekly" data-series="weekly" aria-pressed="true">WEC Weekly</button>
+          <button type="button" class="fbtn" id="s-weekly" data-series="weekly" aria-pressed="true">주간 레이스</button>
           <button type="button" class="fbtn" id="s-team" data-series="team" aria-pressed="true">팀 챔피언십</button>
           <button type="button" class="fbtn" id="s-special" data-series="special" aria-pressed="true">스페셜 이벤트</button>
         </div>
@@ -477,7 +477,7 @@ a { color: var(--link); }
       <div class="plan" id="plan"></div>
     </section>
 
-    <section class="sec" aria-labelledby="h-tt">
+    <section class="sec" id="sec-tt" aria-labelledby="h-tt">
       <h2 id="h-tt">고정 주간 시간표</h2>
       <p class="lede">KST 기준이고, 강조한 시각은 17~23시 저녁 슬롯입니다.</p>
       <div class="tt-scroll" id="tt-scroll" tabindex="0" role="region" aria-labelledby="h-tt">
@@ -531,10 +531,16 @@ function weekEnd(season, n) { return weekStart(season, n + 1); }
 function weekOf(season, ms) { return Math.floor((ms - seasonT0(season)) / WEEK) + 1; }
 function seasonStart(season) { return weekStart(season, 1); }
 function seasonEnd(season) { return weekEnd(season, season.weekCount); }
+/* Interim seasons (interim: true) hold the weekly races run between seasons. They render week
+   sections and slots like any season but never count as "a season" for the archive, the
+   timetable or special placement. */
+function regularSeasons(seasons) { return seasons.filter(se => !se.interim); }
+/* Filter-button id of a series: its own id unless it borrows another button through filter. */
+function filterId(s) { return s.filter || s.id; }
 
 function makeSlot(season, s, t) {
   const week = weekOf(season, t);
-  return { season: season.id, series: s.id, kind: s.kind, classes: s.classes, def: s, week, t, end: t + (s.lead + s.len) * MIN, track: s.tracks[week] };
+  return { season: season.id, series: s.id, filter: filterId(s), kind: s.kind, classes: s.classes, def: s, week, t, end: t + (s.lead + s.len) * MIN, track: s.tracks[week] };
 }
 
 /* All slots of one series inside the season's shown weeks: UTC weekly rule plus one-off starts. */
@@ -573,16 +579,21 @@ function weekSections(data) {
     .sort((a, b) => a.start - b.start);
 }
 function isStaleWeek(end, now) { return now >= end + STALE_WEEK_GRACE; }
-/* Between seasons (no season in the data ends after now) the last season's weeks stay on the
-   page as a reference, marked as ended, until a new season is added (user request 2026-12-05).
-   Returns that last season, or null while any season is running or upcoming. */
+/* Between seasons (no regular season in the data ends after now) the last season's weeks stay on
+   the page as a reference, marked as ended, until a new season is added (user request 2026-12-05).
+   Returns that last season, or null while any regular season is running or upcoming.
+   Interim seasons are ignored, so a running interim season does not end the archive display. */
 function archiveSeason(seasons, now) {
-  if (!seasons.length || seasons.some(se => seasonEnd(se) > now)) return null;
-  return seasons.slice().sort((a, b) => seasonEnd(b) - seasonEnd(a))[0];
+  const regular = regularSeasons(seasons);
+  if (!regular.length || regular.some(se => seasonEnd(se) > now)) return null;
+  return regular.slice().sort((a, b) => seasonEnd(b) - seasonEnd(a))[0];
 }
 
-/* Timetable season: the one running now, else the next to start, else the last to end. */
-function pickTimetableSeason(seasons, now) {
+/* Timetable season: the one running now, else the next to start, else the last to end.
+   Regular seasons only; null when the data holds interim seasons alone. */
+function pickTimetableSeason(all, now) {
+  const seasons = regularSeasons(all);
+  if (!seasons.length) return null;
   const running = seasons.find(se => now >= seasonStart(se) && now < seasonEnd(se));
   if (running) return running;
   const upcoming = seasons.filter(se => seasonStart(se) > now).sort((a, b) => seasonStart(a) - seasonStart(b));
@@ -625,9 +636,10 @@ function fmtIsoDate(iso) {
 }
 function isoMonth(iso) { return new Date(iso + 'T00:00:00Z').getUTCMonth() + 1; }
 function specialWeek(season, sp) { return weekOf(season, Date.parse(sp.start + 'T12:00:00Z')); }
-/* The first season whose shown weeks contain the special, or null (goes to the trailing section). */
+/* The first regular season whose shown weeks contain the special, or null (goes to the trailing
+   section). Interim weeks never take a special. */
 function placeSpecial(seasons, sp) {
-  for (const season of seasons) {
+  for (const season of regularSeasons(seasons)) {
     const w = specialWeek(season, sp);
     if (season.shownWeeks.includes(w)) return { season, week: w };
   }
@@ -681,13 +693,13 @@ function seriesShown(st, id, classes) {
   return st.series.gt3 !== false && st.mode !== 'team' && classes.includes('gt3');
 }
 function soloQueue(now, slots, st) {
-  return slots.filter(s => s.kind === 'solo' && s.t > now && seriesShown(st, s.series, s.classes) && (!st.evening || isEvening(s.t)));
+  return slots.filter(s => s.kind === 'solo' && s.t > now && seriesShown(st, s.filter || s.series, s.classes) && (!st.evening || isEvening(s.t)));
 }
 /* Upcoming team items in order. A Special Event sorts by its first calendar day only. */
 function teamQueue(now, slots, specials, st) {
   const today = kstDayKey(now);
   const items = [];
-  slots.filter(s => s.kind === 'team' && s.t > now && seriesShown(st, s.series, s.classes)).forEach(s => items.push({ type: 'round', sort: s.t, slot: s }));
+  slots.filter(s => s.kind === 'team' && s.t > now && seriesShown(st, s.filter || s.series, s.classes)).forEach(s => items.push({ type: 'round', sort: s.t, slot: s }));
   specials.filter(sp => seriesShown(st, 'special', sp.classes) && specialEndDay(sp) >= today).forEach(sp => {
     items.push({ type: 'special', sort: Date.parse(sp.start + 'T00:00:00Z') - KST_OFFSET, special: sp, daysLeft: isoDayKey(sp.start) - today });
   });
@@ -948,7 +960,7 @@ function seriesRow(season, s, week) {
   const trackLine = s.kind === 'team'
     ? s.tracks[week]
     : s.tracks[week] + ' · ' + lenLabel(s);
-  return '<article class="row" data-series="' + esc(s.id) + '" data-kind="' + esc(s.kind) + '" data-classes="' + esc(s.classes.join(' ')) + '">'
+  return '<article class="row" data-series="' + esc(filterId(s)) + '" data-kind="' + esc(s.kind) + '" data-classes="' + esc(s.classes.join(' ')) + '">'
     + '<div class="row-meta">'
     + classChips(s.classes)
     + '<h4 class="sname latin">' + esc(s.name) + '</h4>'
@@ -984,13 +996,16 @@ function specialRow(sp) {
 function weekHtml(sec) {
   const { season, week: n } = sec;
   const multi = SEASONS.length > 1;
-  const title = (multi ? season.name + ' · ' : '') + n + '주차';
+  const range = fmtKst(sec.start) + ' ~ ' + fmtKst(sec.end);
+  // Interim weeks are headed by the season name and the period, not by a week number.
+  const title = season.interim ? season.name : (multi ? season.name + ' · ' : '') + n + '주차';
+  const label = season.interim ? title + ' · ' + range : title;
   const solo = season.series.filter(s => s.kind === 'solo').map(s => seriesRow(season, s, n)).join('');
   const team = season.series.filter(s => s.kind === 'team').map(s => seriesRow(season, s, n)).join('')
     + SPECIALS.filter(sp => { const p = placeSpecial(SEASONS, sp); return p && p.season === season && p.week === n; }).map(specialRow).join('');
   const flag = season.weekFlags && season.weekFlags[n];
-  return '<section class="week" data-season="' + esc(season.id) + '" data-start="' + sec.start + '" data-end="' + sec.end + '" aria-label="' + esc(title) + '">'
-    + '<header class="wk-head"><h3>' + esc(title) + ' · ' + fmtKst(sec.start) + ' ~ ' + fmtKst(sec.end) + '</h3><span class="wk-badge" hidden></span></header>'
+  return '<section class="week" data-season="' + esc(season.id) + '" data-start="' + sec.start + '" data-end="' + sec.end + '" aria-label="' + esc(label) + '">'
+    + '<header class="wk-head"><h3>' + esc(title) + ' · ' + range + '</h3><span class="wk-badge" hidden></span></header>'
     + (flag ? '<p class="flag">' + esc(flag) + '</p>' : '')
     + (solo ? '<div class="subhead" data-for="solo">솔로</div>' + solo : '')
     + (team ? '<div class="subhead" data-for="team">팀</div>' + team : '')
@@ -1013,6 +1028,9 @@ function afterHtml() {
     + '</section>';
 }
 function renderTimetable(season) {
+  // No regular season (interim seasons only): there is no fixed weekly pattern to show.
+  $('sec-tt').hidden = !season;
+  if (!season) return;
   const order = [MON, TUE, WED, THU, FRI, SAT, SUN];
   const turn = turnover(season);
   $('h-tt').textContent = '고정 주간 시간표 · ' + season.name;
@@ -1036,7 +1054,8 @@ function whenHtml(ms) {
   return '<div class="nx-when"><span class="d">' + fmtDate(ms) + '</span> <span class="t">' + fmtTime(ms) + '</span></div>';
 }
 function lastSeasonName() {
-  return SEASONS.slice().sort((a, b) => seasonEnd(b) - seasonEnd(a))[0].name;
+  const regular = regularSeasons(SEASONS);
+  return (regular.length ? regular : SEASONS).slice().sort((a, b) => seasonEnd(b) - seasonEnd(a))[0].name;
 }
 function renderNextSolo(now) {
   const el = $('next-solo');
@@ -1199,9 +1218,12 @@ function init() {
   const now = Date.now();
   renderHeader();
   renderTexts();
-  // Between seasons the upcoming specials go first and the ended season's weeks follow as reference.
-  const weeksHtml = weekSections(DATA).map(weekHtml).join('');
-  $('plan').innerHTML = archiveSeason(SEASONS, now) ? afterHtml() + weeksHtml : weeksHtml + afterHtml();
+  // Between seasons: live weeks (interim weekly races) first, then the upcoming specials, and the
+  // ended season's weeks last as reference. Otherwise all weeks, then the specials.
+  const arch = archiveSeason(SEASONS, now);
+  const secs = weekSections(DATA);
+  const html = list => list.map(weekHtml).join('');
+  $('plan').innerHTML = html(secs.filter(sec => sec.season !== arch)) + afterHtml() + html(secs.filter(sec => sec.season === arch));
   renderTimetable(pickTimetableSeason(SEASONS, now));
   applyFilters();
   tick();
