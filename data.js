@@ -123,8 +123,8 @@
  *   afterSpecials Line at the end of the trailing specials section ('' for none).
  */
 window.LMU_DATA = {
-  checkedAt: '2026-12-05T19:20:26+09:00',
-  changeNote: '확인 필요 문구를 바로잡았습니다: 공식 Discord 12/8 주 공지에는 "Redacted"로 가려진 주간 레이스가 있어 넣지 못했습니다.',
+  checkedAt: '2026-12-05T21:05:06+09:00',
+  changeNote: '',
   recommend: { series: 'americas', kstWeekday: 'SUN', kstTime: '20:00', label: '기본 추천' },
 
   seasons: [
