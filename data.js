@@ -111,7 +111,7 @@
  *   afterSpecials Line at the end of the trailing specials section ('' for none).
  */
 window.LMU_DATA = {
-  checkedAt: '2026-12-05T18:35:05+09:00',
+  checkedAt: '2026-12-05T18:45:13+09:00',
   changeNote: '',
   recommend: { series: 'americas', kstWeekday: 'SUN', kstTime: '20:00', label: '기본 추천' },
 
@@ -184,7 +184,7 @@ window.LMU_DATA = {
   specials: [
     { title: '6시간 실버스톤', start: '2026-12-04', end: '2026-12-06', classes: ['hy', 'gt3'],
       note: '공식 캘린더(2026-10-15) 기준 금~일 진행', badge: '공식 시각 미공개',
-      times: { source: 'lmu.tools', checked: '2026-12-05T18:35:05+09:00',
+      times: { source: 'lmu.tools', checked: '2026-12-05T18:45:13+09:00',
                starts: ['2026-12-04T02:00:00Z', '2026-12-04T07:00:00Z', '2026-12-04T12:00:00Z',
                         '2026-12-04T17:00:00Z', '2026-12-04T22:00:00Z', '2026-12-05T12:00:00Z',
                         '2026-12-05T17:00:00Z', '2026-12-05T22:00:00Z'], len: 360, lead: 22 } },

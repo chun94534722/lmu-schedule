@@ -407,6 +407,9 @@ a { color: var(--link); }
 .band.fatal { border-left: 4px solid var(--flag-fg); display: grid; gap: 4px; }
 .band.fatal b { font-weight: 700; }
 .top .chg { color: var(--ink-2); font-size: 0.84rem; }
+.top .upd { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 6px; font-size: 0.84rem; color: var(--ink-2); }
+.top .upd .more-btn { padding: 3px 12px; }
+.top .upd .more-btn[aria-disabled="true"] { color: var(--ink-3); border-style: dashed; cursor: default; background: transparent; }
 .app { display: contents; }
 .stale { display: none !important; }
 </style>
@@ -422,6 +425,10 @@ a { color: var(--link); }
       <h1>르망 얼티밋 장거리 일정</h1>
       <p class="sub" id="sub">80분 이상 · KST(UTC+9)</p>
       <p class="chg" id="change-note" hidden></p>
+      <p class="upd" id="upd" hidden>
+        <button type="button" class="more-btn" id="upd-btn">지금 갱신</button>
+        <span id="upd-msg" role="status"></span>
+      </p>
     </header>
 
     <div class="band fatal" id="fatal" role="alert" hidden></div>
@@ -1203,7 +1210,9 @@ function init() {
 /* data.js is refreshed daily at 18:00 KST; a tab left open reloads to pick it up
    (also recovers a tab that loaded a broken data.js). */
 const LOADED_AT = Date.now();
+let updateWaiting = false; // true while the "지금 갱신" button waits for a run; it reloads by itself
 function needsReload(now) {
+  if (updateWaiting) return false;
   if (now - LOADED_AT > 6 * HOUR) return true;
   // KST midnight of today (as a UTC instant) + 18:30.
   const refreshToday = now - ((now + KST_OFFSET) % DAY) + (18 * 60 + 30) * MIN;
@@ -1214,7 +1223,77 @@ document.addEventListener('visibilitychange', () => {
   if (!document.hidden && needsReload(Date.now())) location.reload();
 });
 
+/* "지금 갱신" button. A static page cannot run the updater itself, so the button opens the
+   lmu-update: link, which register-update-button.ps1 maps (on the owner's PC only) to the
+   scheduled task that runs run-update.ps1. The button is shown for the local file, or in a
+   browser that once opened the page with ?owner=1 (?owner=0 hides it again). After a click
+   the page re-reads status.js until ranAt changes, then reloads to show the new data. */
+const OWNER_KEY = 'lmu-kst-schedule-owner';
+const UPDATE_POLL = 15 * 1000, UPDATE_WAIT = 10 * MIN;
+function isOwner() {
+  try {
+    const q = new URLSearchParams(location.search).get('owner');
+    if (q === '1') localStorage.setItem(OWNER_KEY, '1');
+    if (q === '0') localStorage.removeItem(OWNER_KEY);
+    if (localStorage.getItem(OWNER_KEY) === '1') return true;
+  } catch (e) { /* storage blocked: fall through to the protocol check */ }
+  return location.protocol === 'file:';
+}
+function currentRanAt() {
+  const s = window.LMU_STATUS;
+  return s && typeof s === 'object' && typeof s.ranAt === 'string' ? s.ranAt : '';
+}
+/* Reload status.js through a fresh script tag (works on file:// too, where fetch does not). */
+function reloadStatus(done) {
+  const el = document.createElement('script');
+  el.src = 'status.js?t=' + Date.now();
+  el.charset = 'utf-8';
+  el.onload = el.onerror = () => { el.remove(); done(); };
+  document.head.appendChild(el);
+}
+function reloadWithFreshData() {
+  // Refresh the HTTP cache for data.js first; a plain reload may reuse a cached copy.
+  // status.js too: polling used a ?t= URL, so its plain URL may still be cached.
+  const go = () => location.reload();
+  try {
+    Promise.all(['data.js', 'status.js'].map(u => fetch(u, { cache: 'reload' }))).then(go, go);
+  } catch (e) { go(); }
+}
+function initUpdateButton() {
+  if (!isOwner()) return;
+  const btn = $('upd-btn'), msg = $('upd-msg');
+  $('upd').hidden = false;
+  let timer = 0;
+  // aria-disabled instead of disabled, so a keyboard user keeps focus on the button.
+  const setWaiting = on => {
+    updateWaiting = on;
+    if (on) btn.setAttribute('aria-disabled', 'true'); else btn.removeAttribute('aria-disabled');
+  };
+  btn.addEventListener('click', () => {
+    if (updateWaiting) return;
+    const before = currentRanAt(), started = Date.now();
+    setWaiting(true);
+    msg.textContent = '갱신을 요청했습니다. 보통 1~3분 걸리고, 끝나면 자동으로 새로 고칩니다.';
+    location.href = 'lmu-update:run';
+    const finish = text => { clearInterval(timer); setWaiting(false); msg.textContent = text; };
+    timer = setInterval(() => {
+      reloadStatus(() => {
+        if (!updateWaiting) return;
+        const s = window.LMU_STATUS;
+        if (currentRanAt() && currentRanAt() !== before) {
+          clearInterval(timer);
+          msg.textContent = s.ok === false ? '갱신이 실패로 끝났습니다. 새로 고칩니다.' : '갱신이 끝났습니다. 새로 고칩니다.';
+          reloadWithFreshData();
+        } else if (Date.now() - started > UPDATE_WAIT) {
+          finish('10분 안에 결과를 확인하지 못했습니다. 이 버튼은 링크 처리기를 등록한 PC에서만 동작합니다. ' + LOGS_DIR + ' 를 확인해 주세요.');
+        }
+      });
+    }, UPDATE_POLL);
+  });
+}
+
 (function main() {
+  try { initUpdateButton(); } catch (e) { /* the button is optional */ }
   const problem = dataProblem(DATA);
   try { renderBands(Date.now()); } catch (e) { /* bands are best effort */ }
   if (problem) { renderFatal(problem); return; }
