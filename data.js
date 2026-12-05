@@ -123,8 +123,8 @@
  *   afterSpecials Line at the end of the trailing specials section ('' for none).
  */
 window.LMU_DATA = {
-  checkedAt: '2026-12-05T19:17:08+09:00',
-  changeNote: '확인 필요 문구를 공식 Discord 공지 기준으로 정리했습니다(12/8 주 공지에 가려진 항목 없음, WEC Weekly 12/7 회차 반영 사실).',
+  checkedAt: '2026-12-05T19:20:26+09:00',
+  changeNote: '확인 필요 문구를 바로잡았습니다: 공식 Discord 12/8 주 공지에는 "Redacted"로 가려진 주간 레이스가 있어 넣지 못했습니다.',
   recommend: { series: 'americas', kstWeekday: 'SUN', kstTime: '20:00', label: '기본 추천' },
 
   seasons: [
@@ -273,7 +273,7 @@ window.LMU_DATA = {
       '주차 전환 시각은 시즌 13 시작 시각(06:00 UTC)으로 계산했습니다. 공식 온라인 챔피언십 안내는 화요일 12:00 UTC이므로 화요일 17:00·20:00 KST 슬롯의 서킷을 게임에서 확인해 주세요. 서드파티 lmu.tools는 11/24 09:00 UTC(화 18:00 KST)까지 7주차 서킷을 표시했고, 11/25 09:00 UTC부터 12/5 09:00 UTC까지 Americas 로드 애틀랜타, Prototype 실버스톤, LMGT3 데이토나, GMR 르망으로 8주차 서킷을 표시했습니다.',
       '서드파티 lmu.tools는 12/5에 12/18~20 이벤트(하이퍼카·WEC LMP2·LMGT3, 시각 없음)를 표시했지만 팀 챔피언십 슬롯은 표시하지 않았습니다. 12/5에도 GMR 8주차 르망을 45분, 시각 없이 "180분마다"로 표시했지만 공식 공지는 7~8주차 1시간 25분, 수·토 03·08·11·14·18·20시 UTC입니다. Americas, Prototype, LMGT3는 시각 없이 "120분마다"로 표시했습니다(공식은 Americas 목·일, Prototype 수·월, LMGT3 화·금·일의 08·11·14·16·18·20·22시 UTC와 다음 날 00·03시). 공식 공지를 따랐고, 게임 안 일정이 우선입니다.',
       '종료 시각은 추정치입니다. 세션 시작에 Americas·Prototype·LMGT3는 17분, GMR·WEC Weekly는 15분, 팀 챔피언십은 22분을 더하고 레이스 길이를 합했습니다.',
-      '시즌 사이 주간 레이스는 LMU 공식 Discord #online-status-schedule 주간 공지를 옮긴 것입니다. 12/8 주 공지(2026-12-04)의 주간 레이스는 US Track Pack 3 Launch Party와 2.4h 왓킨스 글렌 두 가지입니다.'
+      '시즌 사이 주간 레이스는 LMU 공식 Discord #online-status-schedule 주간 공지를 옮긴 것입니다. 12/8 주 공지(2026-12-04)의 주간 레이스는 US Track Pack 3 Launch Party와 2.4h 왓킨스 글렌이고, 세 번째 주간 레이스(SR S2)는 "Redacted"로 가려져 있어 넣지 못했습니다.'
     ],
     afterSpecials: '2026-12-05 기준으로 시즌 14 공지는 찾지 못했습니다.'
   },
