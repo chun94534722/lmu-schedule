@@ -254,6 +254,8 @@ a { color: var(--link); }
 }
 .wk-head h3 { font-size: 1rem; font-weight: 600; line-height: 1.35; min-width: 0; }
 .wk-badge { font-size: 0.78rem; font-weight: 600; padding: 1px 8px; border: 1px solid var(--line-strong); color: var(--ink-2); }
+.week.ended .wk-head h3 { color: var(--ink-2); }
+.week.ended .wk-badge { border-style: dashed; }
 .week.current { border-color: var(--bar); }
 .week.current .wk-head { background: var(--bar); color: var(--bar-ink); border-bottom-color: var(--bar); }
 .week.current .wk-badge { background: var(--flag-bg); color: var(--flag-fg); border-color: var(--flag-bg); }
@@ -571,6 +573,13 @@ function weekSections(data) {
     .sort((a, b) => a.start - b.start);
 }
 function isStaleWeek(end, now) { return now >= end + STALE_WEEK_GRACE; }
+/* Between seasons (no season in the data ends after now) the last season's weeks stay on the
+   page as a reference, marked as ended, until a new season is added (user request 2026-12-05).
+   Returns that last season, or null while any season is running or upcoming. */
+function archiveSeason(seasons, now) {
+  if (!seasons.length || seasons.some(se => seasonEnd(se) > now)) return null;
+  return seasons.slice().sort((a, b) => seasonEnd(b) - seasonEnd(a))[0];
+}
 
 /* Timetable season: the one running now, else the next to start, else the last to end. */
 function pickTimetableSeason(seasons, now) {
@@ -980,7 +989,7 @@ function weekHtml(sec) {
   const team = season.series.filter(s => s.kind === 'team').map(s => seriesRow(season, s, n)).join('')
     + SPECIALS.filter(sp => { const p = placeSpecial(SEASONS, sp); return p && p.season === season && p.week === n; }).map(specialRow).join('');
   const flag = season.weekFlags && season.weekFlags[n];
-  return '<section class="week" data-start="' + sec.start + '" data-end="' + sec.end + '" aria-label="' + esc(title) + '">'
+  return '<section class="week" data-season="' + esc(season.id) + '" data-start="' + sec.start + '" data-end="' + sec.end + '" aria-label="' + esc(title) + '">'
     + '<header class="wk-head"><h3>' + esc(title) + ' · ' + fmtKst(sec.start) + ' ~ ' + fmtKst(sec.end) + '</h3><span class="wk-badge" hidden></span></header>'
     + (flag ? '<p class="flag">' + esc(flag) + '</p>' : '')
     + (solo ? '<div class="subhead" data-for="solo">솔로</div>' + solo : '')
@@ -1106,6 +1115,7 @@ function tick() {
   renderNextTeam(now);
   const nextT = next ? next.t : -1;
   const today = kstDayKey(now);
+  const arch = archiveSeason(SEASONS, now);
   document.querySelectorAll('.slot').forEach(el => {
     el.classList.toggle('past', Number(el.dataset.t) <= now);
     const isNext = Number(el.dataset.t) === nextT && el.closest('.row').dataset.kind === 'solo';
@@ -1122,11 +1132,13 @@ function tick() {
     const start = Number(el.dataset.start), end = Number(el.dataset.end);
     const current = now >= start && now < end;
     const done = now >= end;
+    const kept = done && !!arch && el.dataset.season === arch.id;
     el.classList.toggle('current', current);
-    el.classList.toggle('stale', isStaleWeek(end, now));
+    el.classList.toggle('ended', kept);
+    el.classList.toggle('stale', isStaleWeek(end, now) && !kept);
     const badge = el.querySelector('.wk-badge');
     badge.hidden = !current && !done;
-    badge.textContent = current ? '이번 주' : '지난 주차';
+    badge.textContent = current ? '이번 주' : (kept ? arch.name + ' 종료 · 참고용' : '지난 주차');
   });
   const after = document.querySelector('.week.after');
   if (after) {
@@ -1187,7 +1199,9 @@ function init() {
   const now = Date.now();
   renderHeader();
   renderTexts();
-  $('plan').innerHTML = weekSections(DATA).map(weekHtml).join('') + afterHtml();
+  // Between seasons the upcoming specials go first and the ended season's weeks follow as reference.
+  const weeksHtml = weekSections(DATA).map(weekHtml).join('');
+  $('plan').innerHTML = archiveSeason(SEASONS, now) ? afterHtml() + weeksHtml : weeksHtml + afterHtml();
   renderTimetable(pickTimetableSeason(SEASONS, now));
   applyFilters();
   tick();
