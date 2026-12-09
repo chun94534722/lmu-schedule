@@ -123,8 +123,8 @@
  *   afterSpecials Line at the end of the trailing specials section ('' for none).
  */
 window.LMU_DATA = {
-  checkedAt: '2026-12-09T18:00:06+09:00',
-  changeNote: '7일 지난 시즌 13 WEC Weekly 회차를 시리즈째 지우고, 끝난 RaceControl 점검 문구를 빼고 lmu.tools 비교 문구를 12/9 기준으로 맞췄습니다.',
+  checkedAt: '2026-12-09T20:12:14+09:00',
+  changeNote: '공식 Discord의 사전 등록 서버 안내(RaceControl.gg에서 미리 등록해야 차량을 받음)를 확인 필요 항목에 추가했습니다.',
   recommend: { series: 'americas', kstWeekday: 'SUN', kstTime: '20:00', label: '기본 추천' },
 
   seasons: [
@@ -274,7 +274,8 @@ window.LMU_DATA = {
       '주차 전환 시각은 시즌 13 시작 시각(06:00 UTC)으로 계산했습니다. 공식 온라인 챔피언십 안내는 화요일 12:00 UTC이므로 화요일 17:00·20:00 KST 슬롯의 서킷을 게임에서 확인해 주세요. 서드파티 lmu.tools는 11/24 09:00 UTC(화 18:00 KST)까지 7주차 서킷을 표시했고, 11/25 09:00 UTC부터 12/8 09:00 UTC까지 Americas 로드 애틀랜타, Prototype 실버스톤, LMGT3 데이토나, GMR 르망으로 8주차 서킷을 표시했습니다.',
       '서드파티 lmu.tools는 12/9에 화면을 Special Events·Weekly Races·Daily Races로 바꿔, 시즌 13 시리즈(Americas, Prototype, LMGT3, GMR)와 팀 챔피언십을 표시하지 않았습니다. 12/18~20 이벤트는 6시간·서킷 미정·시각 없음(하이퍼카·WEC LMP2·LMGT3)으로 표시했습니다. 주간 레이스 네 가지(Launch Party, 2.4h 왓킨스 글렌, 2.4h 르망, NASCAR to Le Mans)는 공식 Discord 공지와 같은 요일·3시간 간격이지만, 2.4h 왓킨스 글렌 스플릿을 62대로 표시했습니다(공식 Discord는 54대). 공식 공지를 따랐고, 게임 안 일정이 우선입니다.',
       '종료 시각은 추정치입니다. 세션 시작에 Americas·Prototype·LMGT3는 17분, GMR·WEC Weekly는 15분, 팀 챔피언십은 22분을 더하고 레이스 길이를 합했습니다.',
-      '시즌 사이 주간 레이스는 LMU 공식 Discord #online-status-schedule 주간 공지를 옮긴 것입니다. 12/8 주 공지(2026-12-04, 12/8 06:46 한국 시각 수정본)에서 가려졌던 항목이 공개되어, 주간 레이스는 US Track Pack 3 Launch Party, 2.4h 왓킨스 글렌, NASCAR to Le Mans, 2.4h 르망 네 가지입니다. NASCAR to Le Mans(르망, Garage 56 NASCAR 전용, 144분, 수·토 01시 UTC부터 3시간 간격)는 이 페이지의 차량 클래스에 NASCAR가 없어 넣지 못했습니다.'
+      '시즌 사이 주간 레이스는 LMU 공식 Discord #online-status-schedule 주간 공지를 옮긴 것입니다. 12/8 주 공지(2026-12-04, 12/8 06:46 한국 시각 수정본)에서 가려졌던 항목이 공개되어, 주간 레이스는 US Track Pack 3 Launch Party, 2.4h 왓킨스 글렌, NASCAR to Le Mans, 2.4h 르망 네 가지입니다. NASCAR to Le Mans(르망, Garage 56 NASCAR 전용, 144분, 수·토 01시 UTC부터 3시간 간격)는 이 페이지의 차량 클래스에 NASCAR가 없어 넣지 못했습니다.',
+      '공식 Discord 공지(2026-12-09 18:50 한국 시각): 사전 등록(pre-registration) 서버는 시작 전에 https://www.racecontrol.gg/hosted 에서 등록해야 합니다. 등록하지 않으면 차량 없이("no vehicle") 접속돼 달릴 수 없으니 미리 등록해 두세요.'
     ],
     afterSpecials: '2026-12-09 기준으로 시즌 14 공지는 찾지 못했습니다.'
   },
