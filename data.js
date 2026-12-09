@@ -123,8 +123,8 @@
  *   afterSpecials Line at the end of the trailing specials section ('' for none).
  */
 window.LMU_DATA = {
-  checkedAt: '2026-12-08T18:00:06+09:00',
-  changeNote: '공식 Discord 수정 공지에서 공개된 2.4h 르망(12/14 월)을 시즌 사이 주간 레이스에 넣고 RaceControl 점검 문구를 보탰습니다.',
+  checkedAt: '2026-12-09T18:00:06+09:00',
+  changeNote: '7일 지난 시즌 13 WEC Weekly 회차를 시리즈째 지우고, 끝난 RaceControl 점검 문구를 빼고 lmu.tools 비교 문구를 12/9 기준으로 맞췄습니다.',
   recommend: { series: 'americas', kstWeekday: 'SUN', kstTime: '20:00', label: '기본 추천' },
 
   seasons: [
@@ -172,13 +172,6 @@ window.LMU_DATA = {
           classes: ['gmr'], req: 'SR Bronze 3 · 누구나 무료', tableNote: '7~8주차',
           rule: { WED: [3, 8, 11, 14, 18, 20], SAT: [3, 8, 11, 14, 18, 20] },
           tracks: { 7: '스파-프랑코샹', 8: '르망' }
-        },
-        {
-          id: 'weekly', kind: 'solo', name: 'WEC Weekly', short: 'WEC Weekly', len: 90, lead: 15,
-          classes: ['hy', 'wp2', 'gt3'], req: '슬롯 출처 lmu.tools(서드파티)',
-          oneOff: ['2026-11-30T11:00:00Z', '2026-11-30T13:00:00Z', '2026-11-30T15:00:00Z'],
-          tracks: { 8: '르망 (뮬산)' },
-          note: '서드파티 lmu.tools에는 LMP2로만 표시되어 WEC LMP2로 추정했습니다. 게임 안 일정이 우선입니다.'
         },
         {
           id: 'team', kind: 'team', name: 'Team Championship: WEC', short: '팀 챔피언십', len: 360, lead: 22,
@@ -276,15 +269,14 @@ window.LMU_DATA = {
     ],
     checks: [
       '6시간 실버스톤 시각은 LMU 공식 Discord #online-status-schedule 공지(2026-11-28)를 옮겼습니다. 12/18~20 이벤트는 아직 공식 시각 공지 전이라, 서드파티 lmu.tools에 시각이 보이면 스페셜 카드에 비공식 배지와 함께 따로 표시합니다. 게임 안 일정이 우선입니다.',
-      'RaceControl 점검 공지(공식 Discord, 2026-12-04): RaceControl.gg 웹사이트와 게임 안 호스팅 서버는 12/7 월 21:00부터 12/9 수 02:00(한국 시각)까지 쓸 수 없습니다. 12/7 21:02(한국 시각) 공지에 따르면 게임 안 RaceControl 서비스도 12/8 화 18:00(한국 시각)부터 점검으로 멈춥니다.',
-      'WEC Weekly 8주차 르망(뮬산) 90분은 서드파티 lmu.tools의 11/30 표시(월 11/30 11·13·15시 UTC, 하이퍼카·LMP2·LMGT3)를 그대로 옮긴 회차입니다(그 전 11/26 회차와 11/30 01·03·05시 UTC 회차는 7일이 지나 지웠습니다). 12/1에는 시각 없이 "120분마다"로만 표시해 새 회차는 넣지 않았습니다. 12/2~12/7에는 라구나 세카 90분(하이퍼카·LMGT3)을 표시했습니다(12/2에는 수 11·13·15시, 12/3에는 목 11·13·15시, 12/4~12/6에는 월 12/7 01·03·05시, 12/7에는 월 12/7 11·13·15시 UTC), 12/8에는 라구나 세카를 시각 없이 "120분마다"로 표시했습니다. 시즌 13이 12/1에 끝나 정규 시즌에는 넣지 않았고, 12/7 라구나 세카 회차는 공식 Discord 공지 기준으로 시즌 사이 주간 레이스에 넣었습니다. 게임 안 일정이 우선입니다.',
+      '시즌 13 WEC Weekly 8주차 르망(뮬산) 90분은 서드파티 lmu.tools 표시를 옮긴 회차였고, 마지막 11/30 회차까지 7일이 지나 12/9에 시리즈째 지웠습니다. lmu.tools가 12/2~12/8에 표시한 라구나 세카 90분(하이퍼카·LMGT3)은 시즌 13이 12/1에 끝나 정규 시즌에는 넣지 않았고, 12/7 회차는 공식 Discord 공지 기준으로 시즌 사이 주간 레이스에 넣었습니다. 12/9에는 lmu.tools가 WEC Weekly를 표시하지 않았습니다. 게임 안 일정이 우선입니다.',
       '서드파티 lmu.tools는 11/30과 12/1에 Special Event 칸에 "4 Hours of Le Castellet" 폴 리카르(ELMS) 240분(하이퍼카·LMP2·LMGT3)을 시각 없이 "300분마다"로 표시했고(11/29에는 일 12·17·22시 UTC), 12/2에는 표시하지 않았습니다. 공식 스페셜 이벤트 캘린더(2026-10-15)와 뉴스에는 없어서 일정에 넣지 않았습니다.',
       '주차 전환 시각은 시즌 13 시작 시각(06:00 UTC)으로 계산했습니다. 공식 온라인 챔피언십 안내는 화요일 12:00 UTC이므로 화요일 17:00·20:00 KST 슬롯의 서킷을 게임에서 확인해 주세요. 서드파티 lmu.tools는 11/24 09:00 UTC(화 18:00 KST)까지 7주차 서킷을 표시했고, 11/25 09:00 UTC부터 12/8 09:00 UTC까지 Americas 로드 애틀랜타, Prototype 실버스톤, LMGT3 데이토나, GMR 르망으로 8주차 서킷을 표시했습니다.',
-      '서드파티 lmu.tools는 12/8에 12/18~20 이벤트(하이퍼카·WEC LMP2·LMGT3, 서킷 미정, 시각 없음)를 표시했지만 팀 챔피언십 슬롯은 표시하지 않았습니다. 12/8에는 연결 오류 배너가 떠 있어 표시가 오래됐을 수 있습니다. 12/8에도 GMR 8주차 르망을 45분, 시각 없이 "180분마다"로 표시했지만 공식 공지는 7~8주차 1시간 25분, 수·토 03·08·11·14·18·20시 UTC입니다. Americas, Prototype, LMGT3는 시각 없이 "120분마다"로 표시했습니다(공식은 Americas 목·일, Prototype 수·월, LMGT3 화·금·일의 08·11·14·16·18·20·22시 UTC와 다음 날 00·03시). 공식 공지를 따랐고, 게임 안 일정이 우선입니다.',
+      '서드파티 lmu.tools는 12/9에 화면을 Special Events·Weekly Races·Daily Races로 바꿔, 시즌 13 시리즈(Americas, Prototype, LMGT3, GMR)와 팀 챔피언십을 표시하지 않았습니다. 12/18~20 이벤트는 6시간·서킷 미정·시각 없음(하이퍼카·WEC LMP2·LMGT3)으로 표시했습니다. 주간 레이스 네 가지(Launch Party, 2.4h 왓킨스 글렌, 2.4h 르망, NASCAR to Le Mans)는 공식 Discord 공지와 같은 요일·3시간 간격이지만, 2.4h 왓킨스 글렌 스플릿을 62대로 표시했습니다(공식 Discord는 54대). 공식 공지를 따랐고, 게임 안 일정이 우선입니다.',
       '종료 시각은 추정치입니다. 세션 시작에 Americas·Prototype·LMGT3는 17분, GMR·WEC Weekly는 15분, 팀 챔피언십은 22분을 더하고 레이스 길이를 합했습니다.',
       '시즌 사이 주간 레이스는 LMU 공식 Discord #online-status-schedule 주간 공지를 옮긴 것입니다. 12/8 주 공지(2026-12-04, 12/8 06:46 한국 시각 수정본)에서 가려졌던 항목이 공개되어, 주간 레이스는 US Track Pack 3 Launch Party, 2.4h 왓킨스 글렌, NASCAR to Le Mans, 2.4h 르망 네 가지입니다. NASCAR to Le Mans(르망, Garage 56 NASCAR 전용, 144분, 수·토 01시 UTC부터 3시간 간격)는 이 페이지의 차량 클래스에 NASCAR가 없어 넣지 못했습니다.'
     ],
-    afterSpecials: '2026-12-08 기준으로 시즌 14 공지는 찾지 못했습니다.'
+    afterSpecials: '2026-12-09 기준으로 시즌 14 공지는 찾지 못했습니다.'
   },
 
   sources: [
