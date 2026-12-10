@@ -123,8 +123,8 @@
  *   afterSpecials Line at the end of the trailing specials section ('' for none).
  */
 window.LMU_DATA = {
-  checkedAt: '2026-12-09T20:12:14+09:00',
-  changeNote: '공식 Discord의 사전 등록 서버 안내(RaceControl.gg에서 미리 등록해야 차량을 받음)를 확인 필요 항목에 추가했습니다.',
+  checkedAt: '2026-12-10T10:16:16+09:00',
+  changeNote: '공식 포럼 운영진 공지로 시즌 14(12/15 시작, 2.4h Series·ELMS Sprint Trophy·팀 챔피언십 ELMS US Tour)를 추가했습니다.',
   recommend: { series: 'americas', kstWeekday: 'SUN', kstTime: '20:00', label: '기본 추천' },
 
   seasons: [
@@ -237,6 +237,53 @@ window.LMU_DATA = {
           note: '공식 Discord 공지(2026-12-04, 12/8 수정본) 기준 월 01시 UTC부터 3시간 간격입니다. Garage 56 NASCAR도 함께 달립니다. lead 15분은 추정입니다. 게임 안 일정이 우선입니다.'
         }
       ]
+    },
+    {
+      id: 's14',
+      name: '시즌 14',
+      week1Start: '2026-12-15T14:00:00Z',
+      weekCount: 8,
+      shownWeeks: [1, 2, 3, 4, 5, 6, 7, 8],
+      series: [
+        {
+          id: 'h24', filter: 'americas', kind: 'solo', name: '2.4h Series', short: '2.4h', len: 144, lead: 17,
+          classes: ['hy', 'wp2', 'gt3'], req: 'SR Gold 2 · 오픈 셋업 · 타이어 10개',
+          rule: { FRI: [15, 17, 19, 21], SAT: [1, 4, 6, 9, 11], SUN: [15, 17, 19, 21], MON: [1, 4, 6, 9, 11] },
+          tracks: { 1: '바레인', 2: '바르셀로나', 3: '왓킨스 글렌', 4: '카타르', 5: '르망', 6: '인디애나폴리스', 7: '이몰라', 8: '실버스톤' },
+          note: '연습 3분·비공개 예선 12분입니다. lead 17분은 추정입니다. 필터는 Americas 버튼을 따릅니다.'
+        },
+        {
+          id: 'elms', filter: 'proto', kind: 'solo', name: 'ELMS Sprint Trophy', short: 'ELMS', len: 90, lead: 17,
+          classes: ['p2', 'p3', 'gt3'], req: 'SR Silver 2 · 오픈 셋업 · 타이어 10개',
+          rule: { MON: [15, 17, 19, 21], TUE: [1, 4, 6, 9, 11], WED: [15, 17, 19, 21], THU: [1, 4, 6, 9, 11] },
+          tracks: { 1: '인디애나폴리스', 2: '데이토나', 3: '왓킨스 글렌', 4: '폴 리카르', 5: '스파 (Endurance)', 6: '후지', 7: '로드 애틀랜타', 8: '롱비치' },
+          note: '연습 3분·비공개 예선 12분입니다. lead 17분은 추정입니다. 필터는 Prototype 버튼을 따릅니다.'
+        },
+        {
+          id: 'team', kind: 'team', name: 'Team Championship: ELMS US Tour', short: '팀 챔피언십 6시간', len: 360, lead: 22,
+          classes: ['p2', 'p3', 'gt3'],
+          req: '라인업 Bronze 2 SR · 드라이버별 B2 이상 · Rookie/Warning 배지 불가 · 타이어 16개',
+          tableNote: '6·8주차',
+          rule: { SAT: [1, 12, 18] },
+          tracks: { 6: '6시간 왓킨스 글렌', 8: '6시간 인디애나폴리스' }
+        },
+        {
+          id: 'team4', filter: 'team', kind: 'team', name: 'Team Championship: ELMS US Tour', short: '팀 챔피언십 4시간', len: 240, lead: 22,
+          classes: ['p2', 'p3', 'gt3'],
+          req: '라인업 Bronze 2 SR · 드라이버별 B2 이상 · Rookie/Warning 배지 불가 · 타이어 10개',
+          tableNote: '2주차',
+          rule: { SAT: [1, 12, 18] },
+          tracks: { 2: '4시간 로드 애틀랜타' }
+        },
+        {
+          id: 'team8', filter: 'team', kind: 'team', name: 'Team Championship: ELMS US Tour', short: '팀 챔피언십 8시간', len: 480, lead: 22,
+          classes: ['p2', 'p3', 'gt3'],
+          req: '라인업 Bronze 2 SR · 드라이버별 B2 이상 · Rookie/Warning 배지 불가 · 타이어 20개',
+          tableNote: '4주차',
+          rule: { SAT: [1, 12, 18] },
+          tracks: { 4: '8시간 데이토나' }
+        }
+      ]
     }
   ],
 
@@ -259,25 +306,26 @@ window.LMU_DATA = {
     planLede: [
       '기본 추천은 Americas 일요일 20:00입니다. 11/1 일요일 20:00 세브링 120분 기록과 같은 슬롯입니다.',
       '칩의 ~시각은 추정 종료이고, +1은 다음 날입니다. 굵은 테두리는 다음 솔로 출발입니다.',
-      'GMR은 5~6주차에 45분이라 85분인 7~8주차만 넣었습니다.',
+      '시즌 14는 80분 이상인 2.4h Series(144분), ELMS Sprint Trophy(90분), 팀 챔피언십 ELMS US Tour만 넣었습니다. Golden Hour GTs와 ZL1 Super 60은 60분이라 뺐습니다. 2.4h Series는 Americas 버튼, ELMS Sprint Trophy는 Prototype 버튼으로 켜고 끕니다.',
       'LMGT3를 켜 두면 Americas처럼 LMGT3가 함께 달리는 레이스는 그 시리즈를 꺼도 계속 보입니다.'
     ],
-    timetableLine: '토요일 저녁에 쓸 수 있는 솔로 슬롯은 7~8주차 GMR뿐이고, 일요일 저녁에는 LMGT3와 Americas가 함께 열립니다.',
+    timetableLine: '시즌 14의 저녁 솔로 슬롯(18:00·20:00)은 2.4h Series가 토·월요일, ELMS Sprint Trophy가 화·목요일에 열리고, 일요일 저녁에는 솔로 슬롯이 없습니다. 팀 챔피언십은 2·4·6·8주차 토요일 10:00·21:00, 일요일 03:00에 출발합니다.',
     teamGuide: [
       'Special Event는 2025년 11월 공지 기준 최소 2명, 최대 6명(엔지니어 포함)이고 솔로 참가가 불가합니다.',
       '2026년 규칙은 게임 안 RaceControl 대시보드에서 확인해야 합니다.'
     ],
     checks: [
       '6시간 실버스톤 시각은 LMU 공식 Discord #online-status-schedule 공지(2026-11-28)를 옮겼습니다. 12/18~20 이벤트는 아직 공식 시각 공지 전이라, 서드파티 lmu.tools에 시각이 보이면 스페셜 카드에 비공식 배지와 함께 따로 표시합니다. 게임 안 일정이 우선입니다.',
-      '시즌 13 WEC Weekly 8주차 르망(뮬산) 90분은 서드파티 lmu.tools 표시를 옮긴 회차였고, 마지막 11/30 회차까지 7일이 지나 12/9에 시리즈째 지웠습니다. lmu.tools가 12/2~12/8에 표시한 라구나 세카 90분(하이퍼카·LMGT3)은 시즌 13이 12/1에 끝나 정규 시즌에는 넣지 않았고, 12/7 회차는 공식 Discord 공지 기준으로 시즌 사이 주간 레이스에 넣었습니다. 12/9에는 lmu.tools가 WEC Weekly를 표시하지 않았습니다. 게임 안 일정이 우선입니다.',
+      '시즌 13 WEC Weekly 8주차 르망(뮬산) 90분은 서드파티 lmu.tools 표시를 옮긴 회차였고, 마지막 11/30 회차까지 7일이 지나 12/9에 시리즈째 지웠습니다. lmu.tools가 12/2~12/8에 표시한 라구나 세카 90분(하이퍼카·LMGT3)은 시즌 13이 12/1에 끝나 정규 시즌에는 넣지 않았고, 12/7 회차는 공식 Discord 공지 기준으로 시즌 사이 주간 레이스에 넣었습니다. 12/9~12/10에는 lmu.tools가 WEC Weekly를 표시하지 않았습니다. 게임 안 일정이 우선입니다.',
       '서드파티 lmu.tools는 11/30과 12/1에 Special Event 칸에 "4 Hours of Le Castellet" 폴 리카르(ELMS) 240분(하이퍼카·LMP2·LMGT3)을 시각 없이 "300분마다"로 표시했고(11/29에는 일 12·17·22시 UTC), 12/2에는 표시하지 않았습니다. 공식 스페셜 이벤트 캘린더(2026-10-15)와 뉴스에는 없어서 일정에 넣지 않았습니다.',
-      '주차 전환 시각은 시즌 13 시작 시각(06:00 UTC)으로 계산했습니다. 공식 온라인 챔피언십 안내는 화요일 12:00 UTC이므로 화요일 17:00·20:00 KST 슬롯의 서킷을 게임에서 확인해 주세요. 서드파티 lmu.tools는 11/24 09:00 UTC(화 18:00 KST)까지 7주차 서킷을 표시했고, 11/25 09:00 UTC부터 12/8 09:00 UTC까지 Americas 로드 애틀랜타, Prototype 실버스톤, LMGT3 데이토나, GMR 르망으로 8주차 서킷을 표시했습니다.',
-      '서드파티 lmu.tools는 12/9에 화면을 Special Events·Weekly Races·Daily Races로 바꿔, 시즌 13 시리즈(Americas, Prototype, LMGT3, GMR)와 팀 챔피언십을 표시하지 않았습니다. 12/18~20 이벤트는 6시간·서킷 미정·시각 없음(하이퍼카·WEC LMP2·LMGT3)으로 표시했습니다. 주간 레이스 네 가지(Launch Party, 2.4h 왓킨스 글렌, 2.4h 르망, NASCAR to Le Mans)는 공식 Discord 공지와 같은 요일·3시간 간격이지만, 2.4h 왓킨스 글렌 스플릿을 62대로 표시했습니다(공식 Discord는 54대). 공식 공지를 따랐고, 게임 안 일정이 우선입니다.',
-      '종료 시각은 추정치입니다. 세션 시작에 Americas·Prototype·LMGT3는 17분, GMR·WEC Weekly는 15분, 팀 챔피언십은 22분을 더하고 레이스 길이를 합했습니다.',
+      '시즌 14는 공식 포럼의 운영진 공지(Dan W, 2026-12-09) 기준입니다. 12/15 14:00 UTC(23:00 KST)에 시작해 2027-02-09에 끝나고, 주차 전환은 이 시작 시각으로 계산했습니다. 공식 온라인 챔피언십 안내는 화요일 12:00 UTC 전환이지만, 넣은 시리즈에는 화요일 12:00~14:00 UTC 슬롯이 없어 주차 구분에 영향이 없습니다. 솔로 시리즈는 연휴 때문에 드롭 라운드가 2개입니다. lemansultimate.com 뉴스와 lmu.tools에는 12/10 기준으로 아직 시즌 14가 없습니다.',
+      '기본 추천(Americas 일요일 20:00)은 시즌 13 시리즈라 시즌 14에는 같은 슬롯이 없습니다. 시즌 14 저녁 슬롯은 2.4h Series 토·월 18:00·20:00, ELMS Sprint Trophy 화·목 18:00·20:00입니다. 추천 슬롯을 바꾸려면 알려 주세요.',
+      '서드파티 lmu.tools는 12/9~12/10에 화면을 Special Events·Weekly Races·Daily Races로 바꿔, 시즌 13 시리즈(Americas, Prototype, LMGT3, GMR)와 팀 챔피언십을 표시하지 않았습니다. 12/18~20 이벤트는 6시간·서킷 미정·시각 없음(하이퍼카·WEC LMP2·LMGT3)으로 표시했습니다. 주간 레이스 네 가지(Launch Party, 2.4h 왓킨스 글렌, 2.4h 르망, NASCAR to Le Mans)는 공식 Discord 공지와 같은 요일·3시간 간격이지만, 2.4h 왓킨스 글렌 스플릿을 62대로 표시했습니다(공식 Discord는 54대). 공식 공지를 따랐고, 게임 안 일정이 우선입니다.',
+      '종료 시각은 추정치입니다. 세션 시작에 Americas·Prototype·LMGT3와 시즌 14 2.4h Series·ELMS Sprint Trophy는 17분, GMR·WEC Weekly는 15분, 팀 챔피언십은 22분을 더하고 레이스 길이를 합했습니다. 시즌 14 팀 챔피언십은 4시간(2주차)·8시간(4주차)·6시간(6·8주차)으로 길이가 달라 행을 나눴습니다.',
       '시즌 사이 주간 레이스는 LMU 공식 Discord #online-status-schedule 주간 공지를 옮긴 것입니다. 12/8 주 공지(2026-12-04, 12/8 06:46 한국 시각 수정본)에서 가려졌던 항목이 공개되어, 주간 레이스는 US Track Pack 3 Launch Party, 2.4h 왓킨스 글렌, NASCAR to Le Mans, 2.4h 르망 네 가지입니다. NASCAR to Le Mans(르망, Garage 56 NASCAR 전용, 144분, 수·토 01시 UTC부터 3시간 간격)는 이 페이지의 차량 클래스에 NASCAR가 없어 넣지 못했습니다.',
       '공식 Discord 공지(2026-12-09 18:50 한국 시각): 사전 등록(pre-registration) 서버는 시작 전에 https://www.racecontrol.gg/hosted 에서 등록해야 합니다. 등록하지 않으면 차량 없이("no vehicle") 접속돼 달릴 수 없으니 미리 등록해 두세요.'
     ],
-    afterSpecials: '2026-12-09 기준으로 시즌 14 공지는 찾지 못했습니다.'
+    afterSpecials: '시즌 14는 공식 포럼 공지(2026-12-09) 기준 12/15(화) 23:00 KST에 시작합니다.'
   },
 
   sources: [
@@ -286,6 +334,7 @@ window.LMU_DATA = {
     { label: '드라이버 스왑과 팀 레이스 안내', url: 'https://lemansultimate.com/driver-swap-and-team-races-everything-you-need-to-know/' },
     { label: '온라인 챔피언십 안내', url: 'https://lemansultimate.com/online-championships/' },
     { label: '시즌 13 온라인 챔피언십 포럼 공지(운영진, 2026-10-01)', url: 'https://community.lemansultimate.com/index.php?threads/le-mans-ultimate-online-championships-season-13.19175/' },
+    { label: '시즌 14 온라인 챔피언십 포럼 공지(운영진, 2026-12-09)', url: 'https://community.lemansultimate.com/index.php?threads/le-mans-ultimate-online-championships-season-14.19788/' },
     { label: '공식 커뮤니티 포럼 · 온라인 게시판', url: 'https://community.lemansultimate.com/index.php?forums/online-discussion.8/' },
     { label: 'lmu.tools 일정(서드파티)', url: 'https://lmu.tools/schedule' },
     { label: 'LMU 공식 Discord #online-status-schedule (로그인 필요)', url: 'https://discord.com/channels/1197577617482727514/1201913778665705472' }
