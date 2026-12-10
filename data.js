@@ -123,8 +123,8 @@
  *   afterSpecials Line at the end of the trailing specials section ('' for none).
  */
 window.LMU_DATA = {
-  checkedAt: '2026-12-10T10:16:16+09:00',
-  changeNote: '공식 포럼 운영진 공지로 시즌 14(12/15 시작, 2.4h Series·ELMS Sprint Trophy·팀 챔피언십 ELMS US Tour)를 추가했습니다.',
+  checkedAt: '2026-12-10T18:00:02+09:00',
+  changeNote: '',
   recommend: { series: 'americas', kstWeekday: 'SUN', kstTime: '20:00', label: '기본 추천' },
 
   seasons: [
