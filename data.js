@@ -123,8 +123,8 @@
  *   afterSpecials Line at the end of the trailing specials section ('' for none).
  */
 window.LMU_DATA = {
-  checkedAt: '2026-12-13T18:00:01+09:00',
-  changeNote: '확인 필요 문구의 lmu.tools·시즌 14 확인 날짜를 12/13 기준으로 맞췄습니다.',
+  checkedAt: '2026-12-13T19:55:02+09:00',
+  changeNote: '',
   recommend: { series: 'americas', kstWeekday: 'SUN', kstTime: '20:00', label: '기본 추천' },
 
   seasons: [
