@@ -123,8 +123,8 @@
  *   afterSpecials Line at the end of the trailing specials section ('' for none).
  */
 window.LMU_DATA = {
-  checkedAt: '2026-12-18T18:00:05+09:00',
-  changeNote: '공식 Discord 공지에 따라 12/23·25·27(UTC) WEC Weekly 몬차(90분)를 시즌 14 2주차에 추가했습니다.',
+  checkedAt: '2026-12-18T21:33:40+09:00',
+  changeNote: '',
   recommend: null,
 
   seasons: [
