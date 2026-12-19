@@ -123,8 +123,8 @@
  *   afterSpecials Line at the end of the trailing specials section ('' for none).
  */
 window.LMU_DATA = {
-  checkedAt: '2026-12-18T21:33:40+09:00',
-  changeNote: '',
+  checkedAt: '2026-12-19T18:00:29+09:00',
+  changeNote: '7일이 지난 US Track Pack 3 Launch Party 회차를 정리했습니다.',
   recommend: null,
 
   seasons: [
@@ -136,15 +136,6 @@ window.LMU_DATA = {
       weekCount: 2,
       shownWeeks: [2],
       series: [
-        {
-          id: 'launch', filter: 'weekly', kind: 'solo', name: 'US Track Pack 3 Launch Party', short: 'Launch Party',
-          len: 100, lead: 15,
-          classes: ['hy', 'wp2', 'gt3'], req: 'SR S2 · 62대 스플릿 · 오픈 셋업',
-          oneOff: ['2026-12-11T10:00:00Z', '2026-12-11T13:00:00Z', '2026-12-11T16:00:00Z',
-                   '2026-12-11T19:00:00Z', '2026-12-11T22:00:00Z'],
-          tracks: { 2: '인디애나폴리스' },
-          note: '공식 Discord 공지(2026-12-04) 기준 화·금 01시 UTC부터 3시간 간격입니다. 화요일 01·04시 UTC는 주차 전환 전이라 넣지 않았습니다. lead 15분은 추정입니다. 게임 안 일정이 우선입니다.'
-        },
         {
           id: 'wg24h', filter: 'weekly', kind: 'solo', name: '2.4h Watkins Glen', short: '2.4h 왓킨스 글렌',
           len: 144, lead: 15,
@@ -265,9 +256,9 @@ window.LMU_DATA = {
       '시즌 14 공식 뉴스(2026-12-15) 기준으로 온라인 챔피언십은 RaceControl Pro 또는 Pro+ 구독자만 참가할 수 있습니다. 시즌 내내 탈 차량 한 대를 골라야 하고, 주차(라운드)마다 최대 3번 달릴 수 있습니다. 차량 선택과 횟수 규칙이 팀 챔피언십에도 같은지는 뉴스에 따로 나오지 않습니다.',
       '기본 추천이던 Americas 일요일 20:00은 시즌 13 시리즈라, 시즌 13을 정리하면서 추천을 비웠습니다. 시즌 14 저녁 슬롯은 2.4h Series 토·월 18:00·20:00, ELMS Sprint Trophy 화·목 18:00·20:00입니다. 새 추천 슬롯을 정하려면 알려 주세요.',
       'WEC Weekly 몬차(12/23·25·27 UTC)는 LMU 공식 Discord #online-status-schedule의 12/22 주 공지(2026-12-17 20:40 한국 시각)를 옮겼습니다. 이 레이스의 Garage 56 NASCAR 클래스는 이 페이지의 차량 클래스에 없어 Hypercar만 표시했습니다. 같은 공지의 NASCAR NO LIMITS는 25분이라 뺐습니다.',
-      '서드파티 lmu.tools는 12/18 18:00 한국 시각 기준으로 시즌 14 챔피언십을 표시하지 않아, 시즌 14 시각을 교차 확인하지 못했습니다. 게임 안 일정이 우선입니다.',
+      '서드파티 lmu.tools는 12/19 18:00 한국 시각 기준으로 시즌 14 챔피언십을 표시하지 않아, 시즌 14 시각을 교차 확인하지 못했습니다. 게임 안 일정이 우선입니다.',
       '종료 시각은 추정치입니다. 세션 시작에 시즌 14 2.4h Series·ELMS Sprint Trophy는 17분, WEC Weekly와 시즌 사이 주간 레이스는 15분, 팀 챔피언십은 22분을 더하고 레이스 길이를 합했습니다. 시즌 14 팀 챔피언십은 4시간(2주차)·8시간(4주차)·6시간(6·8주차)으로 길이가 달라 행을 나눴습니다.',
-      '시즌 사이 주간 레이스는 LMU 공식 Discord #online-status-schedule 주간 공지를 옮긴 것입니다. 12/8 주 공지(2026-12-04, 12/8 06:46 한국 시각 수정본)에서 가려졌던 항목이 공개되어, 주간 레이스는 US Track Pack 3 Launch Party, 2.4h 왓킨스 글렌, NASCAR to Le Mans, 2.4h 르망 네 가지입니다. NASCAR to Le Mans(르망, Garage 56 NASCAR 전용, 144분, 수·토 01시 UTC부터 3시간 간격)는 이 페이지의 차량 클래스에 NASCAR가 없어 넣지 못했습니다. 12/15 주 공지(2026-12-12, 12/16 19:56 수정본)에는 Weekly Races (Solo) 항목이 없고, 12/22 주부터의 주간 레이스는 시즌 14 주차에 넣습니다.',
+      '시즌 사이 주간 레이스는 LMU 공식 Discord #online-status-schedule 주간 공지를 옮긴 것입니다. 12/8 주 공지(2026-12-04, 12/8 06:46 한국 시각 수정본)에서 가려졌던 항목이 공개되어, 주간 레이스는 US Track Pack 3 Launch Party, 2.4h 왓킨스 글렌, NASCAR to Le Mans, 2.4h 르망 네 가지였습니다. Launch Party는 마지막 회차(12/11 UTC)가 7일 넘게 지나 이 페이지에서 정리했습니다. NASCAR to Le Mans(르망, Garage 56 NASCAR 전용, 144분, 수·토 01시 UTC부터 3시간 간격)는 이 페이지의 차량 클래스에 NASCAR가 없어 넣지 못했습니다. 12/15 주 공지(2026-12-12, 12/16 19:56 수정본)에는 Weekly Races (Solo) 항목이 없고, 12/22 주부터의 주간 레이스는 시즌 14 주차에 넣습니다.',
       '공식 Discord 공지(2026-12-09 18:50 한국 시각): 사전 등록(pre-registration) 서버는 시작 전에 https://www.racecontrol.gg/hosted 에서 등록해야 합니다. 등록하지 않으면 차량 없이("no vehicle") 접속돼 달릴 수 없으니 미리 등록해 두세요.'
     ],
     afterSpecials: '시즌 14는 공식 포럼 공지(2026-12-09) 기준 12/15(화) 23:00 KST에 시작했습니다.'
