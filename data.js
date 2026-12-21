@@ -123,8 +123,8 @@
  *   afterSpecials Line at the end of the trailing specials section ('' for none).
  */
 window.LMU_DATA = {
-  checkedAt: '2026-12-20T18:00:18+09:00',
-  changeNote: '7일이 지난 2.4h 왓킨스 글렌 회차 3개를 정리했습니다.',
+  checkedAt: '2026-12-21T18:00:06+09:00',
+  changeNote: '시즌 14 3주차에 New Years Multiclass Madness(르망 90분)와 8시간 인디애나폴리스 스페셜 이벤트(1/2~3)를 추가했습니다.',
   recommend: null,
 
   seasons: [
@@ -137,20 +137,10 @@ window.LMU_DATA = {
       shownWeeks: [2],
       series: [
         {
-          id: 'wg24h', filter: 'weekly', kind: 'solo', name: '2.4h Watkins Glen', short: '2.4h 왓킨스 글렌',
-          len: 144, lead: 15,
-          classes: ['hy', 'wp2', 'gt3'], req: 'SR S2 · 54대 스플릿 · 오픈 셋업',
-          oneOff: ['2026-12-13T10:00:00Z', '2026-12-13T13:00:00Z', '2026-12-13T16:00:00Z',
-                   '2026-12-13T19:00:00Z', '2026-12-13T22:00:00Z'],
-          tracks: { 2: '왓킨스 글렌' },
-          note: '공식 Discord 공지(2026-12-04) 기준 목·일 01시 UTC부터 3시간 간격입니다. lead 15분은 추정입니다. 게임 안 일정이 우선입니다.'
-        },
-        {
           id: 'lm24h', filter: 'weekly', kind: 'solo', name: '2.4h Le Mans', short: '2.4h 르망',
           len: 144, lead: 15,
           classes: ['hy', 'wp2'], req: 'SR S2 · 62대 스플릿 · 오픈 셋업 · 10배 시간 가속',
-          oneOff: ['2026-12-14T01:00:00Z', '2026-12-14T04:00:00Z', '2026-12-14T07:00:00Z',
-                   '2026-12-14T10:00:00Z', '2026-12-14T13:00:00Z', '2026-12-14T16:00:00Z',
+          oneOff: ['2026-12-14T10:00:00Z', '2026-12-14T13:00:00Z', '2026-12-14T16:00:00Z',
                    '2026-12-14T19:00:00Z', '2026-12-14T22:00:00Z'],
           tracks: { 2: '르망' },
           note: '공식 Discord 공지(2026-12-04, 12/8 수정본) 기준 월 01시 UTC부터 3시간 간격입니다. Garage 56 NASCAR도 함께 달립니다. lead 15분은 추정입니다. 게임 안 일정이 우선입니다.'
@@ -197,6 +187,18 @@ window.LMU_DATA = {
           note: '공식 Discord 공지(2026-12-17) 기준 수·금·일 01시 UTC부터 2시간 간격입니다. Garage 56 NASCAR도 함께 달립니다. lead 15분은 추정입니다. 게임 안 일정이 우선입니다.'
         },
         {
+          id: 'nymm', filter: 'weekly', kind: 'solo', name: 'New Years Multiclass Madness', short: 'New Years Multiclass', len: 90, lead: 15,
+          classes: ['hy', 'wp2', 'p2', 'p3', 'gt3'], req: 'SR S2 · 62대 스플릿 · 오픈 셋업 · 타이어 10개 · 슬롯 출처 공식 Discord',
+          oneOff: ['2027-01-01T01:00:00Z', '2027-01-01T04:00:00Z', '2027-01-01T07:00:00Z',
+                   '2027-01-01T10:00:00Z', '2027-01-01T13:00:00Z', '2027-01-01T16:00:00Z',
+                   '2027-01-01T19:00:00Z', '2027-01-01T22:00:00Z',
+                   '2027-01-04T01:00:00Z', '2027-01-04T04:00:00Z', '2027-01-04T07:00:00Z',
+                   '2027-01-04T10:00:00Z', '2027-01-04T13:00:00Z', '2027-01-04T16:00:00Z',
+                   '2027-01-04T19:00:00Z', '2027-01-04T22:00:00Z'],
+          tracks: { 3: '르망 (Mulsanne)' },
+          note: '공식 Discord 공지(2026-12-19) 기준 금·월 01시 UTC부터 3시간 간격입니다. 공지에는 클래스가 "All Classes"로만 나와, 표시한 클래스는 이 페이지에 있는 것 중에서 옮긴 것입니다. lead 15분은 추정입니다. 게임 안 일정이 우선입니다.'
+        },
+        {
           id: 'team', kind: 'team', name: 'Team Championship: ELMS US Tour', short: '팀 챔피언십 6시간', len: 360, lead: 22,
           classes: ['p2', 'p3', 'gt3'],
           req: '라인업 Bronze 2 SR · 드라이버별 B2 이상 · Rookie/Warning 배지 불가 · 타이어 16개',
@@ -228,23 +230,30 @@ window.LMU_DATA = {
     { title: '6시간 왓킨스 글렌', start: '2026-12-18', end: '2026-12-20', classes: ['hy', 'wp2', 'gt3'],
       note: '공식 Discord 공지(2026-12-12, 12/15 주) 기준 금·토·일 03·09·13·17·22시 UTC · Player SR B2, 라인업 제한 없음, 일부 배지 불가(화면에서 배지 이름이 보이지 않음) · 54대 스플릿 · 타이어 20개 · 게임 안 레이스 출발 12:10, 26~29°C, 대체로 맑음',
       badge: '',
-      times: { source: 'LMU 공식 Discord', official: true, checked: '2026-12-18T18:00:05+09:00',
+      times: { source: 'LMU 공식 Discord', official: true, checked: '2026-12-21T18:00:06+09:00',
                starts: ['2026-12-18T03:00:00Z', '2026-12-18T09:00:00Z', '2026-12-18T13:00:00Z',
                         '2026-12-18T17:00:00Z', '2026-12-18T22:00:00Z', '2026-12-19T03:00:00Z',
                         '2026-12-19T09:00:00Z', '2026-12-19T13:00:00Z', '2026-12-19T17:00:00Z',
                         '2026-12-19T22:00:00Z', '2026-12-20T03:00:00Z', '2026-12-20T09:00:00Z',
                         '2026-12-20T13:00:00Z', '2026-12-20T17:00:00Z', '2026-12-20T22:00:00Z'],
-               len: 360, lead: 22 } }
+               len: 360, lead: 22 } },
+    { title: '8시간 인디애나폴리스 (8 Hours at the Brickyard)', start: '2027-01-02', end: '2027-01-03', classes: ['hy', 'wp2', 'gt3'],
+      note: '공식 Discord 공지(2026-12-19, 12/29 주) 기준 토·일 01·12·18시 UTC · Player SR B2, 라인업 제한 없음, 일부 배지 불가(화면에서 배지 이름이 보이지 않음) · 62대 스플릿 · 타이어 26개 · 게임 안 레이스 출발 12:30, 18~23°C, 맑다가 끝으로 갈수록 흐려짐',
+      badge: '',
+      times: { source: 'LMU 공식 Discord', official: true, checked: '2026-12-21T18:00:06+09:00',
+               starts: ['2027-01-02T01:00:00Z', '2027-01-02T12:00:00Z', '2027-01-02T18:00:00Z',
+                        '2027-01-03T01:00:00Z', '2027-01-03T12:00:00Z', '2027-01-03T18:00:00Z'],
+               len: 480, lead: 22 } }
   ],
 
   text: {
     planLede: [
       '기본 추천 슬롯은 지금 비어 있습니다. 기존 추천이던 Americas 일요일 20:00은 시즌 13 시리즈라 시즌 14에는 없습니다.',
       '칩의 ~시각은 추정 종료이고, +1은 다음 날입니다. 굵은 테두리는 다음 솔로 출발입니다.',
-      '시즌 14 챔피언십은 80분 이상인 2.4h Series(144분), ELMS Sprint Trophy(90분), 팀 챔피언십 ELMS US Tour만 넣었습니다. Golden Hour GTs와 ZL1 Super 60은 60분이라 뺐습니다. WEC Weekly(90분)는 챔피언십과 별개인 주간 레이스라 공식 Discord 공지에 나온 주차에만 보입니다. 2.4h Series는 Americas 버튼, ELMS Sprint Trophy는 Prototype 버튼으로 켜고 끕니다.',
+      '시즌 14 챔피언십은 80분 이상인 2.4h Series(144분), ELMS Sprint Trophy(90분), 팀 챔피언십 ELMS US Tour만 넣었습니다. Golden Hour GTs와 ZL1 Super 60은 60분이라 뺐습니다. WEC Weekly(90분)와 New Years Multiclass Madness(90분)는 챔피언십과 별개인 주간 레이스라 공식 Discord 공지에 나온 주차에만 보입니다. 2.4h Series는 Americas 버튼, ELMS Sprint Trophy는 Prototype 버튼으로 켜고 끕니다.',
       'LMGT3를 켜 두면 Americas처럼 LMGT3가 함께 달리는 레이스는 그 시리즈를 꺼도 계속 보입니다.'
     ],
-    timetableLine: '시즌 14 챔피언십의 저녁 솔로 슬롯(18:00·20:00)은 2.4h Series가 토·월요일, ELMS Sprint Trophy가 화·목요일에 열리고, 일요일 저녁에는 챔피언십 솔로 슬롯이 없습니다. 2주차에는 WEC Weekly가 12/23(수)·25(금)·27(일) 18:00·20:00에도 열립니다. 팀 챔피언십은 2·4·6·8주차 토요일 10:00·21:00, 일요일 03:00에 출발합니다.',
+    timetableLine: '시즌 14 챔피언십의 저녁 솔로 슬롯(18:00·20:00)은 2.4h Series가 토·월요일, ELMS Sprint Trophy가 화·목요일에 열리고, 일요일 저녁에는 챔피언십 솔로 슬롯이 없습니다. 2주차에는 WEC Weekly가 12/23(수)·25(금)·27(일) 18:00·20:00에도 열리고, 3주차에는 New Years Multiclass Madness가 1/1(금)과 1/4(월) 19:00·22:00에도 열립니다. 팀 챔피언십은 2·4·6·8주차 토요일 10:00·21:00, 일요일 03:00에 출발합니다.',
     teamGuide: [
       'Special Event는 2025년 11월 공지 기준 최소 2명, 최대 6명(엔지니어 포함)이고 솔로 참가가 불가합니다.',
       '2026년 규칙은 게임 안 RaceControl 대시보드에서 확인해야 합니다.'
@@ -255,9 +264,10 @@ window.LMU_DATA = {
       '시즌 14 공식 뉴스(2026-12-15) 기준으로 온라인 챔피언십은 RaceControl Pro 또는 Pro+ 구독자만 참가할 수 있습니다. 시즌 내내 탈 차량 한 대를 골라야 하고, 주차(라운드)마다 최대 3번 달릴 수 있습니다. 차량 선택과 횟수 규칙이 팀 챔피언십에도 같은지는 뉴스에 따로 나오지 않습니다.',
       '기본 추천이던 Americas 일요일 20:00은 시즌 13 시리즈라, 시즌 13을 정리하면서 추천을 비웠습니다. 시즌 14 저녁 슬롯은 2.4h Series 토·월 18:00·20:00, ELMS Sprint Trophy 화·목 18:00·20:00입니다. 새 추천 슬롯을 정하려면 알려 주세요.',
       'WEC Weekly 몬차(12/23·25·27 UTC)는 LMU 공식 Discord #online-status-schedule의 12/22 주 공지(2026-12-17 20:40 한국 시각)를 옮겼습니다. 이 레이스의 Garage 56 NASCAR 클래스는 이 페이지의 차량 클래스에 없어 Hypercar만 표시했습니다. 같은 공지의 NASCAR NO LIMITS는 25분이라 뺐습니다.',
-      '서드파티 lmu.tools는 12/20 18:00 한국 시각 기준으로 시즌 14 챔피언십을 표시하지 않아, 시즌 14 시각을 교차 확인하지 못했습니다. 게임 안 일정이 우선입니다.',
-      '종료 시각은 추정치입니다. 세션 시작에 시즌 14 2.4h Series·ELMS Sprint Trophy는 17분, WEC Weekly와 시즌 사이 주간 레이스는 15분, 팀 챔피언십은 22분을 더하고 레이스 길이를 합했습니다. 시즌 14 팀 챔피언십은 4시간(2주차)·8시간(4주차)·6시간(6·8주차)으로 길이가 달라 행을 나눴습니다.',
-      '시즌 사이 주간 레이스는 LMU 공식 Discord #online-status-schedule 주간 공지를 옮긴 것입니다. 12/8 주 공지(2026-12-04, 12/8 06:46 한국 시각 수정본)에서 가려졌던 항목이 공개되어, 주간 레이스는 US Track Pack 3 Launch Party, 2.4h 왓킨스 글렌, NASCAR to Le Mans, 2.4h 르망 네 가지였습니다. Launch Party는 마지막 회차(12/11 UTC)가 7일 넘게 지나 이 페이지에서 정리했습니다. NASCAR to Le Mans(르망, Garage 56 NASCAR 전용, 144분, 수·토 01시 UTC부터 3시간 간격)는 이 페이지의 차량 클래스에 NASCAR가 없어 넣지 못했습니다. 12/15 주 공지(2026-12-12, 12/16 19:56 수정본)에는 Weekly Races (Solo) 항목이 없고, 12/22 주부터의 주간 레이스는 시즌 14 주차에 넣습니다.',
+      'New Years Multiclass Madness(1/1·1/4 UTC)와 8시간 인디애나폴리스(1/2~3 UTC)는 LMU 공식 Discord #online-status-schedule의 12/29 주 공지(2026-12-19 02:14 한국 시각, 02:18 수정본)를 옮겼습니다. 공지에는 요일만 나와 날짜는 12/29 주 기준으로 계산했습니다. New Years Multiclass Madness의 클래스는 "All Classes"로만 나와, LMP2가 WEC·ELMS 중 어느 사양인지와 이 페이지에 없는 LMGTE·Garage 56 NASCAR 참가 여부는 게임에서 확인해야 합니다. 8시간 인디애나폴리스는 공식 스페셜 이벤트 캘린더(2026-10-15 판)에 없습니다.',
+      '서드파티 lmu.tools는 12/21 18:00 한국 시각 기준으로 시즌 14 챔피언십을 표시하지 않아, 시즌 14 시각을 교차 확인하지 못했습니다. 게임 안 일정이 우선입니다.',
+      '종료 시각은 추정치입니다. 세션 시작에 시즌 14 2.4h Series·ELMS Sprint Trophy는 17분, WEC Weekly·New Years Multiclass Madness와 시즌 사이 주간 레이스는 15분, 팀 챔피언십은 22분을 더하고 레이스 길이를 합했습니다. 시즌 14 팀 챔피언십은 4시간(2주차)·8시간(4주차)·6시간(6·8주차)으로 길이가 달라 행을 나눴습니다.',
+      '시즌 사이 주간 레이스는 LMU 공식 Discord #online-status-schedule 주간 공지를 옮긴 것입니다. 12/8 주 공지(2026-12-04, 12/8 06:46 한국 시각 수정본)에서 가려졌던 항목이 공개되어, 주간 레이스는 US Track Pack 3 Launch Party, 2.4h 왓킨스 글렌, NASCAR to Le Mans, 2.4h 르망 네 가지였습니다. Launch Party와 2.4h 왓킨스 글렌은 마지막 회차(각각 12/11·12/13 UTC)가 7일 넘게 지나 이 페이지에서 정리했습니다. NASCAR to Le Mans(르망, Garage 56 NASCAR 전용, 144분, 수·토 01시 UTC부터 3시간 간격)는 이 페이지의 차량 클래스에 NASCAR가 없어 넣지 못했습니다. 12/15 주 공지(2026-12-12, 12/16 19:56 수정본)에는 Weekly Races (Solo) 항목이 없고, 12/22 주부터의 주간 레이스는 시즌 14 주차에 넣습니다.',
       '공식 Discord 공지(2026-12-09 18:50 한국 시각): 사전 등록(pre-registration) 서버는 시작 전에 https://www.racecontrol.gg/hosted 에서 등록해야 합니다. 등록하지 않으면 차량 없이("no vehicle") 접속돼 달릴 수 없으니 미리 등록해 두세요.'
     ],
     afterSpecials: '시즌 14는 공식 포럼 공지(2026-12-09) 기준 12/15(화) 23:00 KST에 시작했습니다.'
