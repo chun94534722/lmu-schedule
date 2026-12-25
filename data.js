@@ -123,7 +123,7 @@
  *   afterSpecials Line at the end of the trailing specials section ('' for none).
  */
 window.LMU_DATA = {
-  checkedAt: '2026-12-24T18:00:09+09:00',
+  checkedAt: '2026-12-25T18:00:31+09:00',
   changeNote: '',
   recommend: null,
 
@@ -246,7 +246,7 @@ window.LMU_DATA = {
       '기본 추천이던 Americas 일요일 20:00은 시즌 13 시리즈라, 시즌 13을 정리하면서 추천을 비웠습니다. 시즌 14 저녁 슬롯은 2.4h Series 토·월 18:00·20:00, ELMS Sprint Trophy 화·목 18:00·20:00입니다. 새 추천 슬롯을 정하려면 알려 주세요.',
       'WEC Weekly 몬차(12/23·25·27 UTC)는 LMU 공식 Discord #online-status-schedule의 12/22 주 공지(2026-12-17 20:40 한국 시각)를 옮겼습니다. 이 레이스의 Garage 56 NASCAR 클래스는 이 페이지의 차량 클래스에 없어 Hypercar만 표시했습니다. 같은 공지의 NASCAR NO LIMITS는 25분이라 뺐습니다.',
       'New Years Multiclass Madness(1/1·1/4 UTC)와 8시간 인디애나폴리스(1/2~3 UTC)는 LMU 공식 Discord #online-status-schedule의 12/29 주 공지(2026-12-19 02:14 한국 시각, 02:18 수정본)를 옮겼습니다. 공지에는 요일만 나와 날짜는 12/29 주 기준으로 계산했습니다. New Years Multiclass Madness의 클래스는 "All Classes"로만 나와, LMP2가 WEC·ELMS 중 어느 사양인지와 이 페이지에 없는 LMGTE·Garage 56 NASCAR 참가 여부는 게임에서 확인해야 합니다. 8시간 인디애나폴리스는 공식 스페셜 이벤트 캘린더(2026-10-15 판)에 없습니다.',
-      '서드파티 lmu.tools는 12/24 18:00 한국 시각 기준으로 시즌 14 챔피언십을 표시하지 않아, 시즌 14 시각을 교차 확인하지 못했습니다. 게임 안 일정이 우선입니다.',
+      '서드파티 lmu.tools는 12/25 18:00 한국 시각 기준으로 시즌 14 챔피언십을 표시하지 않아, 시즌 14 시각을 교차 확인하지 못했습니다. 게임 안 일정이 우선입니다.',
       '종료 시각은 추정치입니다. 세션 시작에 시즌 14 2.4h Series·ELMS Sprint Trophy는 17분, WEC Weekly·New Years Multiclass Madness는 15분, 팀 챔피언십은 22분을 더하고 레이스 길이를 합했습니다. 시즌 14 팀 챔피언십은 4시간(2주차)·8시간(4주차)·6시간(6·8주차)으로 길이가 달라 행을 나눴습니다.',
       '공식 Discord 공지(2026-12-09 18:50 한국 시각): 사전 등록(pre-registration) 서버는 시작 전에 https://www.racecontrol.gg/hosted 에서 등록해야 합니다. 등록하지 않으면 차량 없이("no vehicle") 접속돼 달릴 수 없으니 미리 등록해 두세요.'
     ],
