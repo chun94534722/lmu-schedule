@@ -63,8 +63,8 @@
  *               The week must be 1..weekCount and must also have a tracks entry.
  *               Rule: same series + same week = ONE entry. Every time slot of that series in that week
  *               has the same weather (user-confirmed); weather changes from week to week, so never copy
- *               an entry to another week and never guess. Read it only from the game's Online
- *               Championship "EVENT OVERVIEW" screenshot (Steam F12). Keep entries of past weeks.
+ *               an entry to another week and never guess. Use the game's EVENT OVERVIEW (Steam F12)
+ *               or a user-saved RaceControl EVENT DETAILS screenshot. Keep entries of past weeks.
  *               Weeks without an entry show '날씨 미확인' on the page.
  *     entry     { observed: 'YYYY-MM-DD'  date the screenshot was taken (KST; not in the future),
  *                 source:   short Korean text, e.g. '게임 이벤트 화면 스크린샷',
@@ -123,7 +123,7 @@
  *   afterSpecials Line at the end of the trailing specials section ('' for none).
  */
 window.LMU_DATA = {
-  checkedAt: '2026-12-26T18:00:10+09:00',
+  checkedAt: '2026-12-27T18:00:04+09:00',
   changeNote: '',
   recommend: null,
 
@@ -140,6 +140,14 @@ window.LMU_DATA = {
           classes: ['hy', 'wp2', 'gt3'], req: 'SR Gold 2 · 오픈 셋업 · 타이어 10개',
           rule: { FRI: [15, 17, 19, 21], SAT: [1, 4, 6, 9, 11], SUN: [15, 17, 19, 21], MON: [1, 4, 6, 9, 11] },
           tracks: { 1: '바레인', 2: '바르셀로나', 3: '왓킨스 글렌', 4: '카타르', 5: '르망', 6: '인디애나폴리스', 7: '이몰라', 8: '실버스톤' },
+          weather: {
+            2: {
+              observed: '2026-12-27', source: 'RaceControl 이벤트 상세',
+              practice: { minutes: 3, icons: ['cloudy', 'overcast', 'overcast', 'overcast', 'overcast'], realRoad: 'Heavy' },
+              qualifying: { minutes: 12, icons: ['overcast', 'overcast', 'cloudy', 'overcast', 'overcast'], realRoad: 'Progressing' },
+              race: { minutes: 144, icons: ['overcast', 'cloudy', 'partly', 'cloudy', 'partly'], realRoad: 'Progressing' }
+            }
+          },
           note: '연습 3분·비공개 예선 12분입니다. lead 17분은 추정입니다. 필터는 Americas 버튼을 따릅니다.'
         },
         {
@@ -147,6 +155,14 @@ window.LMU_DATA = {
           classes: ['p2', 'p3', 'gt3'], req: 'SR Silver 2 · 오픈 셋업 · 타이어 10개',
           rule: { MON: [15, 17, 19, 21], TUE: [1, 4, 6, 9, 11], WED: [15, 17, 19, 21], THU: [1, 4, 6, 9, 11] },
           tracks: { 1: '인디애나폴리스', 2: '데이토나', 3: '왓킨스 글렌', 4: '폴 리카르', 5: '스파 (Endurance)', 6: '후지', 7: '로드 애틀랜타', 8: '롱비치' },
+          weather: {
+            2: {
+              observed: '2026-12-27', source: 'RaceControl 이벤트 상세',
+              practice: { minutes: 3, icons: ['partly', 'partly', 'partly', 'partly', 'partly'], realRoad: 'Saturated' },
+              qualifying: { minutes: 12, icons: ['partly', 'partly', 'sun', 'partly', 'sun'], realRoad: 'Progressing' },
+              race: { minutes: 90, icons: ['sun', 'sun', 'partly', 'partly', 'cloudy'], realRoad: 'Progressing' }
+            }
+          },
           note: '연습 3분·비공개 예선 12분입니다. lead 17분은 추정입니다. 필터는 Prototype 버튼을 따릅니다.'
         },
         {
@@ -165,6 +181,14 @@ window.LMU_DATA = {
                    '2026-12-27T13:00:00Z', '2026-12-27T15:00:00Z', '2026-12-27T17:00:00Z',
                    '2026-12-27T19:00:00Z', '2026-12-27T21:00:00Z', '2026-12-27T23:00:00Z'],
           tracks: { 2: '몬차 (CG)' },
+          weather: {
+            2: {
+              observed: '2026-12-27', source: 'RaceControl 이벤트 상세',
+              practice: { minutes: 5, icons: ['partly', 'partly', 'partly', 'partly', 'partly'], realRoad: 'Saturated' },
+              qualifying: { minutes: 10, icons: ['partly', 'partly', 'partly', 'partly', 'partly'], realRoad: 'Progressing' },
+              race: { minutes: 90, icons: ['partly', 'partly', 'partly', 'sun', 'partly'], realRoad: 'Progressing' }
+            }
+          },
           note: '공식 Discord 공지(2026-12-17) 기준 수·금·일 01시 UTC부터 2시간 간격입니다. Garage 56 NASCAR도 함께 달립니다. lead 15분은 추정입니다. 게임 안 일정이 우선입니다.'
         },
         {
@@ -193,7 +217,15 @@ window.LMU_DATA = {
           req: '라인업 Bronze 2 SR · 드라이버별 B2 이상 · Rookie/Warning 배지 불가 · 타이어 10개',
           tableNote: '2주차',
           rule: { SAT: [1, 12, 18] },
-          tracks: { 2: '4시간 로드 애틀랜타' }
+          tracks: { 2: '4시간 로드 애틀랜타' },
+          weather: {
+            2: {
+              observed: '2026-12-27', source: 'RaceControl 이벤트 상세',
+              practice: { minutes: 5, icons: ['cloudy', 'cloudy', 'cloudy', 'cloudy', 'cloudy'], realRoad: 'Medium' },
+              qualifying: { minutes: 15, icons: ['cloudy', 'cloudy', 'cloudy', 'cloudy', 'cloudy'], realRoad: 'Progressing' },
+              race: { minutes: 240, icons: ['cloudy', 'cloudy', 'partly', 'partly', 'partly'], realRoad: 'Progressing' }
+            }
+          }
         },
         {
           id: 'team8', filter: 'team', kind: 'team', name: 'Team Championship: ELMS US Tour', short: '팀 챔피언십 8시간', len: 480, lead: 22,
@@ -246,7 +278,7 @@ window.LMU_DATA = {
       '기본 추천이던 Americas 일요일 20:00은 시즌 13 시리즈라, 시즌 13을 정리하면서 추천을 비웠습니다. 시즌 14 저녁 슬롯은 2.4h Series 토·월 18:00·20:00, ELMS Sprint Trophy 화·목 18:00·20:00입니다. 새 추천 슬롯을 정하려면 알려 주세요.',
       'WEC Weekly 몬차(12/23·25·27 UTC)는 LMU 공식 Discord #online-status-schedule의 12/22 주 공지(2026-12-17 20:40 한국 시각)를 옮겼습니다. 이 레이스의 Garage 56 NASCAR 클래스는 이 페이지의 차량 클래스에 없어 Hypercar만 표시했습니다. 같은 공지의 NASCAR NO LIMITS는 25분이라 뺐습니다.',
       'New Years Multiclass Madness(1/1·1/4 UTC)와 8시간 인디애나폴리스(1/2~3 UTC)는 LMU 공식 Discord #online-status-schedule의 12/29 주 공지(2026-12-19 02:14 한국 시각, 02:18 수정본)를 옮겼습니다. 공지에는 요일만 나와 날짜는 12/29 주 기준으로 계산했습니다. New Years Multiclass Madness의 클래스는 "All Classes"로만 나와, LMP2가 WEC·ELMS 중 어느 사양인지와 이 페이지에 없는 LMGTE·Garage 56 NASCAR 참가 여부는 게임에서 확인해야 합니다. 8시간 인디애나폴리스는 공식 스페셜 이벤트 캘린더(2026-10-15 판)에 없습니다.',
-      '서드파티 lmu.tools는 12/26 18:00 한국 시각 기준으로 시즌 14 챔피언십을 표시하지 않아, 시즌 14 시각을 교차 확인하지 못했습니다. 게임 안 일정이 우선입니다.',
+      '서드파티 lmu.tools는 12/27 18:00 한국 시각 기준으로 시즌 14 챔피언십을 표시하지 않아, 시즌 14 시각을 교차 확인하지 못했습니다. 게임 안 일정이 우선입니다.',
       '종료 시각은 추정치입니다. 세션 시작에 시즌 14 2.4h Series·ELMS Sprint Trophy는 17분, WEC Weekly·New Years Multiclass Madness는 15분, 팀 챔피언십은 22분을 더하고 레이스 길이를 합했습니다. 시즌 14 팀 챔피언십은 4시간(2주차)·8시간(4주차)·6시간(6·8주차)으로 길이가 달라 행을 나눴습니다.',
       '공식 Discord 공지(2026-12-09 18:50 한국 시각): 사전 등록(pre-registration) 서버는 시작 전에 https://www.racecontrol.gg/hosted 에서 등록해야 합니다. 등록하지 않으면 차량 없이("no vehicle") 접속돼 달릴 수 없으니 미리 등록해 두세요.'
     ],
